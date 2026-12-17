@@ -1,0 +1,39 @@
+# Bugs
+
+Severity: S1 data loss / security / core flow blocked · S2 feature broken, no workaround · S3 broken with a workaround or visibly wrong · S4 cosmetic.
+All found and fixed on 2026-12-17 in this pass; each has a test that failed before the fix (B01–B04 in `app/e2e`, B05 in `supabase/tests`).
+
+## B01 · S3 · option chips and colour swatches had no checked state for screen readers
+- Steps: open «دواء جديد», run axe (or VoiceOver / TalkBack) on the schedule chips.
+- Expected: each radio reports selected / not selected.
+- Actual: `aria-required-attr` on 15 elements; a screen reader user cannot tell which option is on.
+- Fix: `aria-checked` on Chip, colour swatches and the fixed-zone switch. Test: F01-E1 axe scan.
+
+## B02 · S3 · unnamed adherence ring, dose-card backdrop with a label but no role
+- Steps: open التقارير, and the dose card; run axe.
+- Actual: `aria-progressbar-name`, `aria-prohibited-attr`.
+- Fix: label on the ring, `button` role on the backdrop. Tests: F05-H1, F02-H1 axe scans.
+
+## B03 · S3 · deleting a medication stacked a second copy of the tabs
+- Steps: أدويتي → a medication → حذف الدواء → نعم، احذفه.
+- Expected: back on أدويتي, one navigation stack.
+- Actual: a new tabs screen was pushed over the old one (two «لم تضف أدوية بعد» in the page); Back went to a stale copy.
+- Fix: `router.dismissTo` instead of `router.replace` (also used after adding a medication and after an invite). Test: F01-H2 counts tab bars.
+
+## B04 · S3 · refill confirmation showed the wrong total
+- Steps: medication with stock 3 → إعادة تعبئة → 30 → إضافة للمخزون.
+- Expected: «المخزون الآن ٣٣». Actual: «المخزون الآن ٦٣» (stored stock was right: 33).
+- Cause: the message added the refill to data that had already been re-read after the save.
+- Fix: compute the total before the write. Test: F04-H1.
+
+## B05 · S2 · editing a schedule would have raised false missed-dose alerts (server)
+- Steps (server): `materialise_doses()` creates pending rows for the next 48 h → user changes the dose time.
+- Expected: the old slots disappear. Actual (before the fix): the old pending rows stayed, `detect_missed()` marked them missed and queued caregiver alerts for doses that were never due. Same when pausing a medication.
+- Fix: trigger `drop_stale_pending` (migration `20261217000005_edit_meds.sql`). Tests: "schedule edit drops stale future pending doses", "pausing a medication drops its future pending doses".
+- Note: found by reading the code while adding edit, before edit was released; no user was affected.
+
+## To check (not reproduced)
+
+- Native reminders (iOS 64-pending limit, Android channel, action buttons) were not run on a device.
+- Supabase paths (email code, Realtime, RLS through PostgREST) were tested in SQL and with a dummy server, not against a real project.
+- Hidden tab screens stay in the web DOM; screen readers skip them (`display: none`), but check on a real browser with VoiceOver.

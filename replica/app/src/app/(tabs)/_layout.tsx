@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import { Ellipsis, House, Newspaper, Pill } from 'lucide-react-native';
+import { CalendarCheck, ChartColumn, Pill, UserRound } from 'lucide-react-native';
 import { useData } from '../../data/DataContext';
 import { tokens } from '../../theme/tokens';
 import { family } from '../../theme/fonts';
@@ -12,8 +12,9 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: tokens.color.accent },
-        headerTintColor: tokens.color['on-accent'],
+        headerStyle: { backgroundColor: tokens.color['surface-raised'] },
+        headerTintColor: tokens.color.text,
+        headerShadowVisible: false,
         headerTitleStyle: { fontFamily: family('600') },
         headerTitleAlign: 'center',
         tabBarActiveTintColor: tokens.color.accent,
@@ -23,10 +24,10 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: tokens.color.surface },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t.tabs.home, tabBarIcon: ({ color, size }) => <House color={color} size={size} /> }} />
-      <Tabs.Screen name="updates" options={{ title: t.tabs.updates, tabBarIcon: ({ color, size }) => <Newspaper color={color} size={size} /> }} />
+      <Tabs.Screen name="index" options={{ title: t.tabs.home, tabBarIcon: ({ color, size }) => <CalendarCheck color={color} size={size} /> }} />
       <Tabs.Screen name="meds" options={{ title: t.tabs.meds, tabBarIcon: ({ color, size }) => <Pill color={color} size={size} /> }} />
-      <Tabs.Screen name="more" options={{ title: t.tabs.more, tabBarIcon: ({ color, size }) => <Ellipsis color={color} size={size} /> }} />
+      <Tabs.Screen name="report" options={{ title: t.tabs.report, tabBarIcon: ({ color, size }) => <ChartColumn color={color} size={size} /> }} />
+      <Tabs.Screen name="more" options={{ title: t.tabs.account, tabBarIcon: ({ color, size }) => <UserRound color={color} size={size} /> }} />
     </Tabs>
   );
 }

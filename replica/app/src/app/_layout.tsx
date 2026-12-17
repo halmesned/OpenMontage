@@ -22,8 +22,9 @@ function Root() {
       {session ? <ReminderSync /> : null}
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: tokens.color.accent },
-          headerTintColor: tokens.color['on-accent'],
+          headerStyle: { backgroundColor: tokens.color['surface-raised'] },
+          headerTintColor: tokens.color.accent,
+          headerShadowVisible: false,
           headerTitleStyle: { fontFamily: family('600') },
           headerTitleAlign: 'center',
           contentStyle: { backgroundColor: tokens.color.surface },
@@ -33,8 +34,10 @@ function Root() {
         <Stack.Screen name="sign-in" options={{ headerShown: false }} />
         <Stack.Screen name="med/new" options={{ title: t.addMed.title }} />
         <Stack.Screen name="med/[id]" options={{ title: '' }} />
+        <Stack.Screen name="med/edit/[id]" options={{ title: t.addMed.editTitle }} />
         <Stack.Screen name="dose/[key]" options={{ presentation: 'transparentModal', headerShown: false, animation: 'fade' }} />
-        <Stack.Screen name="report" options={{ title: t.report.title }} />
+        <Stack.Screen name="caregivers" options={{ title: t.caregivers.title }} />
+        <Stack.Screen name="invite/[token]" options={{ title: t.caregivers.title }} />
         <Stack.Screen name="soon" options={{ title: t.stub.title }} />
       </Stack>
     </>
@@ -46,7 +49,7 @@ export default function Layout() {
   if (!loaded) return null;
   return (
     <DataProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Root />
     </DataProvider>
   );

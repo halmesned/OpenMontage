@@ -1,4 +1,4 @@
-// S17 More: entry points. Medfriend (S14), measurements (S15), family (S18), settings (S19) are stubs for now.
+// S17 Account tab (حسابي): entry points. Caregiver (S14), measurements (S15), family (S18), settings (S19) are stubs for now.
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
@@ -10,9 +10,8 @@ import { Button } from '../../ui/Button';
 import { tokens } from '../../theme/tokens';
 import { t } from '../../i18n/ar';
 
-const items: { label: string; href: '/report' | '/soon' }[] = [
-  { label: t.more.report, href: '/report' },
-  { label: t.more.medfriend, href: '/soon' },
+const items: { label: string; href: '/soon' | '/caregivers' }[] = [
+  { label: t.more.caregiver, href: '/caregivers' },
   { label: t.more.measurements, href: '/soon' },
   { label: t.more.family, href: '/soon' },
   { label: t.more.settings, href: '/soon' },

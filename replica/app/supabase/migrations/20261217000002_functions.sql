@@ -117,7 +117,7 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------- job: detect_missed (every 5 minutes)
--- Marks unlogged doses missed after the grace period, then queues one alert per medfriend per channel.
+-- Marks unlogged doses missed after the grace period, then queues one alert per caregiver per channel.
 -- Safe to run twice: the alert idempotency key is unique.
 create or replace function detect_missed(p_grace interval default interval '60 minutes') returns int
 language plpgsql security definer set search_path = public as $$
@@ -130,7 +130,7 @@ begin
   with due as (
     select d.id as dose_id, d.profile_id, m.user_id, ch
     from dose_events d
-    join profile_members m on m.profile_id = d.profile_id and m.role = 'medfriend'
+    join profile_members m on m.profile_id = d.profile_id and m.role = 'caregiver'
     cross join lateral unnest(m.alert_channels) ch
     where d.status = 'missed'
       and coalesce(d.rescheduled_to, d.scheduled_at) > now() - interval '24 hours'
@@ -142,8 +142,8 @@ begin
   on conflict (idempotency_key) do nothing;
   get diagnostics n = row_count;
 
-  update dose_events d set medfriend_alerted_at = now()
-  where d.medfriend_alerted_at is null and exists (select 1 from outbound_alerts a where a.dose_event_id = d.id and a.kind = 'missed_dose');
+  update dose_events d set caregiver_alerted_at = now()
+  where d.caregiver_alerted_at is null and exists (select 1 from outbound_alerts a where a.dose_event_id = d.id and a.kind = 'missed_dose');
   return n;
 end $$;
 
@@ -176,7 +176,7 @@ language plpgsql security definer set search_path = public, extensions as $$
 declare v_token text;
 begin
   if not is_profile_owner(p_profile) then raise exception 'not allowed' using errcode = '42501'; end if;
-  if p_role not in ('manager','medfriend') then raise exception 'invalid role' using errcode = '22023'; end if;
+  if p_role not in ('manager','caregiver') then raise exception 'invalid role' using errcode = '22023'; end if;
   if (select count(*) from invites where created_by = auth.uid() and created_at > now() - interval '1 day') >= 20 then
     raise exception 'too many invites today' using errcode = '54000';
   end if;

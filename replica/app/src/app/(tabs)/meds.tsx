@@ -11,7 +11,8 @@ import { SkeletonRows } from '../../ui/Skeleton';
 import { PillIcon } from '../../ui/PillIcon';
 import { tokens } from '../../theme/tokens';
 import { t } from '../../i18n/ar';
-import { num, wallTimeLabel } from '../../i18n/format';
+import { num } from '../../i18n/format';
+import { scheduleLabel } from '../../features/scheduleLabel';
 
 export default function Meds() {
   const { data, session } = useData();
@@ -35,7 +36,7 @@ export default function Meds() {
                 <View style={{ flex: 1 }}>
                   <Text weight="600" numberOfLines={2}>{m.name}{m.strength ? ` ${num(m.strength)} ملغ` : ''}</Text>
                   <Text variant="xs" color="text-muted">
-                    {s ? t.meds.every(s.times.map(wallTimeLabel).join('، ')) : ''}{m.stockQty != null ? ` · ${t.meds.stock(num(m.stockQty))}` : ''}
+                    {s ? scheduleLabel(s) : ''}{m.stockQty != null ? ` · ${t.meds.stock(num(m.stockQty))}` : ''}
                   </Text>
                 </View>
                 {/* ChevronLeft points "forward" in RTL */}

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { AlarmClock, Check, X } from 'lucide-react-native';
+import { AlarmClock, Check } from 'lucide-react-native';
 import { useData } from '../../data/DataContext';
 import { useTimeline } from '../../hooks/useDay';
 import { uuid } from '../../data/uuid';
@@ -11,22 +11,9 @@ import { Text } from '../../ui/Text';
 import { PillIcon } from '../../ui/PillIcon';
 import { StatusChip } from '../../ui/StatusChip';
 import { Button } from '../../ui/Button';
-import { tokens, type ColorRole } from '../../theme/tokens';
+import { tokens } from '../../theme/tokens';
 import { t } from '../../i18n/ar';
 import { num, timeOf } from '../../i18n/format';
-
-function ActionButton({ label, a11y, Icon, primary, onPress, disabled }: { label: string; a11y: string; Icon: typeof Check; primary?: boolean; onPress: () => void; disabled?: boolean }) {
-  const bg: ColorRole = primary ? 'accent' : 'surface';
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={a11y} disabled={disabled} onPress={onPress}
-      style={({ pressed }) => ({ alignItems: 'center', gap: tokens.space[1], opacity: disabled ? 0.4 : pressed ? 0.8 : 1, minWidth: 72 })}>
-      <View style={{ width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color[bg] }}>
-        <Icon size={24} color={primary ? tokens.color['on-accent'] : tokens.color.accent} />
-      </View>
-      <Text variant="sm" color="accent">{label}</Text>
-    </Pressable>
-  );
-}
 
 export default function DoseCard() {
   const { key } = useLocalSearchParams<{ key: string }>();
@@ -53,7 +40,7 @@ export default function DoseCard() {
   return (
     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
       <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: tokens.color.overlay, opacity: 0.4 }} />
-      <Pressable accessibilityLabel={t.dose.close} style={{ flex: 1 }} onPress={close} />
+      <Pressable accessibilityRole="button" accessibilityLabel={t.dose.close} style={{ flex: 1 }} onPress={close} />
       <View accessibilityViewIsModal style={{ backgroundColor: tokens.color['surface-raised'], borderTopLeftRadius: tokens.radius.lg, borderTopRightRadius: tokens.radius.lg, padding: tokens.space[5], gap: tokens.space[3], alignItems: 'center', width: '100%', maxWidth: tokens.layout['content-max-width'], alignSelf: 'center' }}>
         <View style={{ width: 40, height: 4, borderRadius: 2, backgroundColor: tokens.color.border }} />
         {!row || !med ? <Text color="text-muted">{t.error.generic}</Text> : (
@@ -73,10 +60,12 @@ export default function DoseCard() {
                 {[10, 30, 60].map((m) => <Button key={m} variant="secondary" label={t.dose.later(m)} onPress={() => log('rescheduled', m)} />)}
               </View>
             ) : (
-              <View style={{ flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch', marginTop: tokens.space[2] }}>
-                <ActionButton label={t.dose.skip} a11y={t.dose.skip} Icon={X} onPress={() => log('skipped')} />
-                <ActionButton label={t.dose.take} a11y={t.dose.a11yTake(med.name, timeOf(row.at, tz))} Icon={Check} primary onPress={() => log('taken')} />
-                <ActionButton label={t.dose.reschedule} a11y={t.dose.reschedule} Icon={AlarmClock} onPress={() => setPicking(true)} />
+              <View style={{ alignSelf: 'stretch', gap: tokens.space[2], marginTop: tokens.space[2] }}>
+                <Button full label={t.dose.take} accessibilityLabel={t.dose.a11yTake(med.name, timeOf(row.at, tz))} icon={<Check size={20} color={tokens.color['on-accent']} />} onPress={() => log('taken')} />
+                <View style={{ flexDirection: 'row', gap: tokens.space[2] }}>
+                  <View style={{ flex: 1 }}><Button full label={t.dose.reschedule} variant="secondary" icon={<AlarmClock size={18} color={tokens.color.accent} />} onPress={() => setPicking(true)} /></View>
+                  <View style={{ flex: 1 }}><Button full label={t.dose.skip} variant="ghost" onPress={() => log('skipped')} /></View>
+                </View>
               </View>
             )}
             {row.status === 'missed' ? <StatusChip status="missed" /> : null}

@@ -1,0 +1,8 @@
+{
+  "_about": "Used by sweep.py (replica-brand) to find anything of the original left in the product. Run: python3 ~/.claude/skills/replica-brand/sweep.py app --config brand.json",
+  "name": "مواظبة",
+  "name_latin": "Mowazaba",
+  "avoid": ["Medisafe", "MediSafe", "Medfriend", "Medtones", "Medtone", "JITI"],
+  "domains": ["medisafeapp.com", "medisafe.com"],
+  "colors": ["#1686c4", "#1c91bd", "#1d91be"]
+}

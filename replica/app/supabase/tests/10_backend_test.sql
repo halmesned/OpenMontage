@@ -5,7 +5,7 @@ $$ begin if not coalesce(cond, false) then raise exception 'FAIL: %', msg; end i
 create or replace function pg_temp.as_user(u uuid) returns void language plpgsql as
 $$ begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
 
--- users: A (patient), B (medfriend), C (stranger)
+-- users: A (patient), B (caregiver), C (stranger)
 insert into auth.users (id, email, raw_user_meta_data) values
   ('aaaaaaaa-0000-0000-0000-000000000001', 'a@example.test', '{"display_name":"سارة","timezone":"Asia/Riyadh"}'),
   ('bbbbbbbb-0000-0000-0000-000000000002', 'b@example.test', '{"display_name":"نورة"}'),
@@ -61,8 +61,8 @@ do $$ begin
 exception when sqlstate '22023' then raise notice 'ok: client cannot set status missed';
 end $$;
 
--- invites: A invites B as medfriend
-select create_invite((select id from profiles where relation = 'self'), 'medfriend') as tok \gset
+-- invites: A invites B as caregiver
+select create_invite((select id from profiles where relation = 'self'), 'caregiver') as tok \gset
 select pg_temp.check(length(:'tok') >= 32, 'invite token returned');
 select pg_temp.check((select token_hash from invites) <> :'tok', 'only the hash is stored');
 do $$ begin perform accept_invite('wrong-token'); raise exception 'FAIL: bad token accepted';
@@ -73,15 +73,21 @@ do $$ begin perform create_invite((select id from profiles where owner_user_id =
   raise exception 'FAIL: non-owner created an invite';
 exception when sqlstate '42501' then raise notice 'ok: only the owner can invite'; end $$;
 select accept_invite(:'tok');
-select pg_temp.check((select count(*) from profile_members) = 1, 'medfriend joined');
+select pg_temp.check((select count(*) from profile_members) = 1, 'caregiver joined');
 update profile_members set alert_delay_minutes = 0;  -- B cannot change it (owner-only policy): checked below
-select pg_temp.check((select alert_delay_minutes from profile_members) = 30, 'medfriend cannot change their own alert settings');
-select pg_temp.check((select count(*) from medications) = 0, 'alerts-only medfriend sees no medications');
-select pg_temp.check((select count(*) from dose_events) = 0, 'alerts-only medfriend sees no doses');
-select pg_temp.check((select count(*) from profiles where owner_user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 1, 'medfriend sees the patient profile name');
+select pg_temp.check((select alert_delay_minutes from profile_members) = 30, 'caregiver cannot change their own alert settings');
+select pg_temp.check((select count(*) from medications) = 0, 'alerts-only caregiver sees no medications');
+select pg_temp.check((select count(*) from dose_events) = 0, 'alerts-only caregiver sees no doses');
+select pg_temp.check((select count(*) from profiles where owner_user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 1, 'caregiver sees the patient profile name');
 do $$ begin perform log_dose(gen_random_uuid(), '11111111-0000-0000-0000-000000000001', null, null, 'taken', now(), null, 1);
-  raise exception 'FAIL: medfriend logged a dose';
-exception when sqlstate 'P0002' then raise notice 'ok: medfriend cannot log a dose (medication not visible)'; end $$;
+  raise exception 'FAIL: caregiver logged a dose';
+exception when sqlstate 'P0002' then raise notice 'ok: caregiver cannot log a dose (medication not visible)'; end $$;
+do $$ begin perform list_members((select id from profiles where owner_user_id = 'aaaaaaaa-0000-0000-0000-000000000001'));
+  raise exception 'FAIL: caregiver listed members';
+exception when sqlstate '42501' then raise notice 'ok: only the owner lists caregivers'; end $$;
+select pg_temp.as_user('aaaaaaaa-0000-0000-0000-000000000001');
+select pg_temp.check((select display_name from list_members((select id from profiles where owner_user_id = 'aaaaaaaa-0000-0000-0000-000000000001'))) = 'نورة', 'owner sees the caregiver name');
+select pg_temp.as_user('bbbbbbbb-0000-0000-0000-000000000002');
 
 -- stranger C
 select pg_temp.as_user('cccccccc-0000-0000-0000-000000000003');
@@ -100,12 +106,32 @@ update profile_members set alert_delay_minutes = 0;
 select pg_temp.check(detect_missed() = 1, 'the unlogged dose 2h ago is missed and one alert is queued');
 select pg_temp.check((select count(*) from dose_events where status = 'missed') = 1, 'dose marked missed');
 select pg_temp.check(detect_missed() = 0, 'detect_missed is idempotent (no duplicate alert)');
-select pg_temp.check((select user_id from outbound_alerts where kind = 'missed_dose') = 'bbbbbbbb-0000-0000-0000-000000000002', 'alert goes to the medfriend');
+select pg_temp.check((select user_id from outbound_alerts where kind = 'missed_dose') = 'bbbbbbbb-0000-0000-0000-000000000002', 'alert goes to the caregiver');
 select pg_temp.check((select count(*) from alert_queue where kind = 'missed_dose' and patient_name = 'سارة' and email = 'b@example.test') = 1, 'alert_queue gives the sender name and email only');
 select pg_temp.check(refill_low() = 0, 'no refill alert above threshold');
 update medications set stock_qty = 2;
 select pg_temp.check(refill_low() = 1, 'refill alert when stock <= threshold');
 select pg_temp.check(refill_low() = 0, 'refill alert once per refill cycle');
+
+-- editing a schedule drops future untouched pending rows, keeps logged history
+insert into dose_events (medication_id, schedule_id, profile_id, scheduled_at, status, qty)
+select medication_id, id, (select profile_id from medications m where m.id = medication_id), now() + interval '5 hours', 'pending', 1 from schedules limit 1;
+insert into dose_events (medication_id, schedule_id, profile_id, scheduled_at, status, actual_at, qty)
+select medication_id, id, (select profile_id from medications m where m.id = medication_id), now() + interval '6 hours', 'taken', now(), 1 from schedules limit 1;
+update schedules set times = array['09:30'::time];
+select pg_temp.check((select count(*) from dose_events where scheduled_at > now() and status = 'pending') = 0, 'schedule edit drops stale future pending doses');
+select pg_temp.check((select count(*) from dose_events where scheduled_at > now() and status = 'taken') = 1, 'schedule edit keeps logged doses');
+delete from dose_events where scheduled_at > now();
+update medications set stock_qty = stock_qty; -- status unchanged: trigger must not fire
+select pg_temp.check(materialise_doses() > 0, 'materialise fills the new plan after an edit');
+update medications set status = 'paused';
+select pg_temp.check((select count(*) from dose_events where scheduled_at > now() and status = 'pending') = 0, 'pausing a medication drops its future pending doses');
+update medications set status = 'active';
+delete from dose_events where scheduled_at > now();
+
+update medications set stock_qty = 5;
+insert into refill_events (medication_id, profile_id, qty_added) select id, profile_id, 30 from medications;
+select pg_temp.check((select stock_qty from medications) = 35, 'a refill adds to the stock (refill_stock trigger)');
 
 -- devices
 set role authenticated;

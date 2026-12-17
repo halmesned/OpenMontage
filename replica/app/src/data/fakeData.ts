@@ -1,7 +1,7 @@
 // Local-only data layer for the vertical slice: in memory, persisted to AsyncStorage.
 // Replaced by the Supabase implementation in /replica-backend.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { DataLayer, Session } from './DataLayer';
+import { LocalOnlyError, type DataLayer, type Session } from './DataLayer';
 import type { DoseEvent, Medication, Schedule } from '../domain/types';
 import { uuid } from './uuid';
 
@@ -55,6 +55,34 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
       return { medication, schedule: sch };
     },
 
+    async updateMedication(id, med, schedule) {
+      const s = await load();
+      const m = s.medications.find((x) => x.id === id);
+      if (!m) throw new Error('not found');
+      Object.assign(m, med);
+      const i = s.schedules.findIndex((x) => x.medicationId === id);
+      const next: Schedule = { ...schedule, id: i >= 0 ? s.schedules[i].id : uuid(), medicationId: id };
+      if (i >= 0) s.schedules[i] = next; else s.schedules.push(next);
+      // same rule as the drop_stale_pending trigger
+      const now = Date.now();
+      s.doseEvents = s.doseEvents.filter((e) => !(e.scheduleId === next.id && e.status === 'pending' && e.scheduledAt && Date.parse(e.scheduledAt) > now));
+      await save();
+    },
+    async deleteMedication(id) {
+      const s = await load();
+      s.medications = s.medications.filter((m) => m.id !== id);
+      s.schedules = s.schedules.filter((x) => x.medicationId !== id);
+      s.doseEvents = s.doseEvents.filter((e) => e.medicationId !== id);
+      await save();
+    },
+    async refill(medicationId, _profileId, qtyAdded) {
+      const s = await load();
+      const m = s.medications.find((x) => x.id === medicationId);
+      if (!m || !(qtyAdded > 0)) throw new Error('bad refill');
+      m.stockQty = (m.stockQty ?? 0) + qtyAdded;
+      await save();
+    },
+
     async listSchedules(profileId) {
       const s = await load();
       const ids = new Set(s.medications.filter((m) => m.profileId === profileId && m.status === 'active').map((m) => m.id));
@@ -83,6 +111,10 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
       await save();
       return next;
     },
+    async createInvite() { throw new LocalOnlyError(); },
+    async acceptInvite() { throw new LocalOnlyError(); },
+    async listMembers() { return []; },
+    async removeMember() { throw new LocalOnlyError(); },
     async updateTimezone(_profileId, tz) { const s = await load(); if (s.session && s.session.profile.timezone !== tz) { s.session.profile.timezone = tz; await save(); } },
     subscribe(l) { listeners.add(l); return () => { listeners.delete(l); }; },
   };

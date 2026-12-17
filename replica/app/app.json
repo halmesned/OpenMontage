@@ -1,30 +1,34 @@
 {
   "expo": {
-    "name": "app",
-    "slug": "app",
+    "name": "مواظبة",
+    "slug": "mowazaba",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.mowazaba"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F8EEF1",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.example.mowazaba"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "مواظبة"
     },
     "plugins": [
       "expo-router",
       "expo-localization",
       "expo-font"
-    ]
+    ],
+    "scheme": "mowazaba"
   }
 }

@@ -1,4 +1,4 @@
--- Medication reminder app (rebuild of Medisafe's core features)
+-- Medication reminder app
 -- Target: Postgres 15+ on Supabase. Depends on auth.users and auth.uid() (Supabase Auth).
 -- All times are timestamptz in UTC. Schedule times are local wall-clock + an IANA zone.
 -- Access: row level security on every table, via can_access_profile().
@@ -39,13 +39,13 @@ create index on profiles (owner_user_id);
 create unique index one_self_profile on profiles (owner_user_id) where relation = 'self';
 
 -- ---------------------------------------------------------------- 3. profile_members
--- Who else can see / act on a profile: family co-managers and Medfriends (F06, F08).
+-- Who else can see / act on a profile: family co-managers and caregivers (F06, F08).
 create table profile_members (
   id uuid primary key default gen_random_uuid(),
   profile_id uuid not null references profiles(id) on delete cascade,
   user_id uuid not null references app_users(id) on delete cascade,
-  role text not null check (role in ('manager','medfriend')),
-  -- what a medfriend is told: only missed-dose alerts, or the full schedule
+  role text not null check (role in ('manager','caregiver')),
+  -- what a caregiver is told: only missed-dose alerts, or the full schedule
   visibility text not null default 'alerts_only' check (visibility in ('alerts_only','full')),
   alert_delay_minutes int not null default 30 check (alert_delay_minutes between 0 and 1440),
   alert_channels text[] not null default '{push}',
@@ -56,7 +56,7 @@ create table profile_members (
 create index on profile_members (user_id);
 
 -- access check used by every RLS policy
--- min_role: 'read' (any member incl. medfriend with full visibility) | 'write' (owner or manager)
+-- min_role: 'read' (any member incl. caregiver with full visibility) | 'write' (owner or manager)
 create or replace function can_access_profile(p_profile uuid, min_role text default 'read')
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (
@@ -81,12 +81,12 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- ---------------------------------------------------------------- 4. invites
--- Medfriend / co-manager invite by link (S14). Token is stored hashed.
+-- Caregiver / co-manager invite by link (S14). Token is stored hashed.
 create table invites (
   id uuid primary key default gen_random_uuid(),
   profile_id uuid not null references profiles(id) on delete cascade,
   created_by uuid not null references app_users(id) on delete cascade,
-  role text not null check (role in ('manager','medfriend')),
+  role text not null check (role in ('manager','caregiver')),
   token_hash text not null unique,
   status text not null default 'pending' check (status in ('pending','accepted','revoked','expired')),
   accepted_by uuid references app_users(id) on delete set null,
@@ -163,7 +163,7 @@ create table dose_events (
   qty numeric(8,2) not null default 1 check (qty > 0),
   skip_reason text,
   logged_by uuid references app_users(id) on delete set null,
-  medfriend_alerted_at timestamptz,
+  caregiver_alerted_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint taken_has_time check (status <> 'taken' or actual_at is not null),
@@ -212,7 +212,7 @@ create unique index measurement_external on measurements (profile_id, source, ex
   where external_id is not null;
 
 -- ---------------------------------------------------------------- 10. devices
--- Push tokens, for Medfriend alerts and silent "re-plan your reminders" pushes.
+-- Push tokens, for Caregiver alerts and silent "re-plan your reminders" pushes.
 create table devices (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references app_users(id) on delete cascade,
@@ -330,7 +330,7 @@ alter table audit_log enable row level security;
 
 create policy self_rw on app_users for all using (id = auth.uid()) with check (id = auth.uid());
 
--- any member (even an alerts-only medfriend) sees the profile's name, so alerts make sense
+-- any member (even an alerts-only caregiver) sees the profile's name, so alerts make sense
 create policy read_profile on profiles for select using (owner_user_id = auth.uid() or is_profile_member(id));
 create policy own_profile on profiles for insert with check (owner_user_id = auth.uid());
 create policy edit_profile on profiles for update using (owner_user_id = auth.uid());

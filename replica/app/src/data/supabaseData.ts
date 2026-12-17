@@ -86,6 +86,23 @@ export function createSupabaseData(url: string, anonKey: string): DataLayer {
         throw e;
       }
     },
+    async updateMedication(id, med, schedule) {
+      const row = medicationToRow('', med); delete row.profile_id;
+      await must(sb.from('medications').update(row).eq('id', id));
+      const srow = scheduleToRow(id, schedule);
+      const existing = await must(sb.from('schedules').select('id').eq('medication_id', id).limit(1).maybeSingle());
+      if (existing) await must(sb.from('schedules').update(srow).eq('id', existing.id));
+      else await must(sb.from('schedules').insert(srow));
+      emit();
+    },
+    async deleteMedication(id) {
+      await must(sb.from('medications').delete().eq('id', id));
+      emit();
+    },
+    async refill(medicationId, profileId, qtyAdded) {
+      await must(sb.from('refill_events').insert({ medication_id: medicationId, profile_id: profileId, qty_added: qtyAdded }));
+      emit();
+    },
     async listSchedules(profileId) {
       const rows = await must(sb.from('schedules').select('*, medications!inner(profile_id, status)').eq('medications.profile_id', profileId).eq('medications.status', 'active'));
       return (rows ?? []).map(scheduleFromRow);
@@ -99,6 +116,21 @@ export function createSupabaseData(url: string, anonKey: string): DataLayer {
       const row = await must(sb.rpc('log_dose', logDoseArgs(ev)));
       emit();
       return doseFromRow(row as Record<string, unknown>);
+    },
+    async createInvite(profileId) {
+      return (await must(sb.rpc('create_invite', { p_profile: profileId, p_role: 'caregiver' }))) as string;
+    },
+    async acceptInvite(token) {
+      await must(sb.rpc('accept_invite', { p_token: token.trim() }));
+      emit();
+    },
+    async listMembers(profileId) {
+      const rows = (await must(sb.rpc('list_members', { p_profile: profileId }))) as Record<string, any>[] | null;
+      return (rows ?? []).map((r) => ({ userId: r.user_id, name: r.display_name, role: r.role, visibility: r.visibility }));
+    },
+    async removeMember(profileId, userId) {
+      await must(sb.from('profile_members').delete().eq('profile_id', profileId).eq('user_id', userId));
+      emit();
     },
     async updateTimezone(profileId, tz) {
       const { data: u } = await sb.auth.getUser();
