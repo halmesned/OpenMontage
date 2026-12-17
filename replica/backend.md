@@ -36,11 +36,12 @@ Supabase (Postgres + Auth + Realtime + Edge Functions + pg_cron), **self-hosted 
 
 ## Database
 
-- RLS on all 13 tables. Tested with three users: owner, alerts-only medfriend, stranger (`supabase/tests/10_backend_test.sql`).
+- RLS on all 13 tables. Tested with three users: owner, alerts-only caregiver, stranger (`supabase/tests/10_backend_test.sql`).
 - Doses are written through `log_dose()`, which upserts on the slot `(schedule_id, scheduled_at)`, so a dose the server materialised and one logged offline on a phone end up as one row. Clients cannot set `missed`; only the server does.
 - Jobs (pg_cron, `20261217000003_cron.sql`): `materialise_doses` hourly, `detect_missed` every 5 min, `refill_low` hourly, `expire_invites` daily. All idempotent (tested).
 - Time zones: `zoned_to_utc()` in SQL uses the same gap and overlap rules as the app (`src/domain/time.ts`); both are tested on the same cases.
 - Audit: every write to medications, doses and memberships goes to `audit_log`.
+- Migration 5 (`20261217000005_edit_meds.sql`): editing a schedule or pausing a medication drops its future untouched `pending` rows, so `detect_missed` never alerts about a dose that is no longer planned (bug B05). `list_members()` lets the owner see caregiver names without opening `app_users` to reads.
 
 ## Payments
 

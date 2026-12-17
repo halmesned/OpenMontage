@@ -33,3 +33,10 @@ Known issues:
 | send-alerts, revenuecat-webhook | done (not deployed) | logic unit-tested; Deno type-check passes |
 | app on Supabase | partial | data layer + email-code sign-in + account deletion; not run against a real server (no Docker, no account here) |
 | push token registration, Apple/Google sign-in, paywall | not done | need your EAS project, Apple / Google / RevenueCat setup |
+
+## Differentiation, features and tests (2026-12-17)
+
+- Name مواظبة / Mowazaba; tabs اليوم / أدويتي / التقارير / حسابي (Updates removed); light header; dose card with one wide «أُخذت» and «تأجيل» / «تخطٍّ» under it. See `legal-differentiation.md`.
+- S07/S08 one form: daily, specific weekdays, every N days, as needed; fixed time zone; refill threshold. S06: next dose, log a dose now, refill, edit, delete. S12 is a tab with 7/30-day and per-medication filters. S14 caregivers (needs the Supabase build).
+- Tests: e2e 18/18 (axe on 8 screens), unit 38/38, SQL all passed, tsc and Deno clean. Bugs B01–B05 in `bugs.md`, all fixed with a test.
+- Screens still «قريبًا»: measurements (S15/S16), family profiles (S18), settings (S19), PDF report (S13).

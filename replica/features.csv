@@ -1,33 +1,33 @@
 feature,area,priority,original,clone,notes
 Sign up and sync the account across devices,onboarding,must,yes,partial,inferred (S20); sync implied by family real-time sync | slice: local name-only profile; no real auth or sync until replica-backend | backend: email-code sign-in + Supabase data layer written; not yet run against a real Supabase
-Add a medication (name strength form instructions),medications,must,yes,partial,S06 S07 | name strength instructions stock colour; form fixed to pill; single-screen form not the stepper
+Add a medication (name strength form instructions),medications,must,yes,yes,S06 S07 | name strength instructions stock colour; form fixed to pill; single-screen form not the stepper | add and edit share one form
 Daily schedule with multiple times and quantity per time,schedule,must,yes,yes,"S06 ""Every Day, 12:00 (Take 1)"" | S07; tested in schedule.test.ts"
-Other schedule types (weekdays every N days as needed),schedule,must,inferred,partial,not seen; standard for the category | logic done and tested; no UI to choose them yet
+Other schedule types (weekdays every N days as needed),schedule,must,inferred,yes,"not seen; standard for the category | logic done and tested; no UI to choose them yet | form + domain + SQL; e2e F01-E2/E3, H2"
 Local reminder at dose time even when the device is asleep,reminders,must,yes,partial,listing | expo-notifications rolling 60 code written; NOT run on a device yet
 Dose card with Take Skip Reschedule,doses,must,yes,yes,S02 | S02 + quick reschedule 10/30/60 min; undo
 Actionable notification (take from the lock screen),reminders,must,inferred,partial,beats the original's 2 taps if it is 1 | Take / snooze actions coded; NOT run on a device yet
 Daily timeline on Home,home,must,inferred,yes,Home tab seen; content not seen | S01 with due/missed/taken/rescheduled states
-Medications list and medication detail (last taken next reminder),medications,must,yes,partial,S05 S06 | list done; detail shows last taken but not next reminder
-Edit and delete a medication,medications,must,yes,no,S02 icons; S06 Edit
-Adherence report by period and medication with percentage,reports,must,yes,partial,S12 | last 7 days all meds; no period or medication filter
+Medications list and medication detail (last taken next reminder),medications,must,yes,yes,"S05 S06 | list done; detail shows last taken but not next reminder | S06 shows next dose, last taken, stock"
+Edit and delete a medication,medications,must,yes,yes,S02 icons; S06 Edit | S08 edit; delete with confirmation; stale pending rows dropped (migration 5)
+Adherence report by period and medication with percentage,reports,must,yes,yes,S12 | last 7 days all meds; no period or medication filter | report tab: 7/30 days and per medication; PDF not built
 Mark a dose missed automatically when not logged,doses,must,inferred,yes,"S12 MISSED groups | computed on the client after 60 min grace; server job comes with backend | backend: detect_missed job every 5 min, tested"
-Time-zone handling while travelling,reminders,must,yes,partial,listing | local/fixed modes and DST logic tested; no UI to pick fixed mode
+Time-zone handling while travelling,reminders,must,yes,partial,listing | local/fixed modes and DST logic tested; fixed-zone toggle in the form; travel not run on a device
 Data privacy and encryption for health data,security,must,yes,partial,"legal requirement not a visible feature | backend: RLS on all tables (tested), audit log, delete + export, no health data in push/email; encryption at rest depends on the KSA host"
-Refill: stock count and low-stock reminder,refills,should,yes,partial,listing and S06 Refill | backend: stock trigger + refill_low job tested; no refill screen
-Add an unscheduled dose,doses,should,yes,no,S06 Add Dose
+Refill: stock count and low-stock reminder,refills,should,yes,yes,"listing and S06 Refill | backend: stock trigger + refill_low job tested; no refill screen | refill on S06, in-app warning, server push via refill_low"
+Add an unscheduled dose,doses,should,yes,yes,S06 Add Dose | «سجّل جرعة الآن» on S06
 Send the report as PDF,reports,should,yes,no,listing; S12 Send
 Family profiles (dependents) and switching between them,family,should,yes,no,listing; S04 avatar
-Invite a Medfriend,caregivers,should,yes,partial,S14 | backend: create_invite / accept_invite tested; no UI yet
-Missed-dose alert to the Medfriend,caregivers,should,yes,partial,S14; needs a server job | backend: job + sender with retries tested; needs invite UI and push token registration
+Invite a caregiver (Medfriend in the original),caregivers,should,yes,partial,S14 | backend: create_invite / accept_invite tested; no UI yet
+Missed-dose alert to the caregiver,caregivers,should,yes,partial,S14; needs a server job | backend: job + sender with retries tested; needs invite UI and push token registration
 Measurements: log and chart (glucose pressure weight pulse temperature),measurements,should,yes,no,S15 and listing
 Medication adherence dots on the measurement chart,measurements,should,yes,no,S15
 Pill shape and color,medications,should,yes,partial,S02 S06 S12 | colour yes; shape no
 Reminder sound choice,reminders,should,yes,no,listing (Medtones) with your own sounds
 Two-way sync with Apple Health (HealthKit) for measurements,integrations,should,yes,no,listing
-Arabic and RTL interface support,localization,should,yes,partial,listing supports AR among 16 languages | Arabic-first RTL; web stack header back arrow not mirrored
+Arabic and RTL interface support,localization,should,yes,yes,"listing supports AR among 16 languages | Arabic-first RTL; web stack header back arrow not mirrored | Arabic first, RTL, Hijri date"
 Medication name autocomplete from a drug database,medications,could,inferred,no,licensing and data source to decide
 Drug interaction warnings,safety,could,yes,no,US only in the original; needs a licensed database and a medical review
-Updates feed with dismissable cards,content,could,yes,no,S04; your own content
+Updates feed with dismissable cards,content,could,yes,skip,S04; your own content | removed on purpose: different tab set from the original (legal-differentiation.md)
 Info about each medication (article video),content,could,yes,no,S10; your own content only
 Import medications from Apple Health Records,integrations,could,yes,no,US only; needs an Apple entitlement
 Real-time sync between two family devices,family,could,yes,partial,listing | backend: Realtime subscription on dose_events coded; untested without a server
