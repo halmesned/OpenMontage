@@ -10,6 +10,7 @@ import { t } from '../i18n/ar';
 const CATEGORY = 'dose';
 const CHANNEL = 'doses';
 const SNOOZE_MIN = 10;
+const KEEP_ALIVE_AFTER_MS = 30 * 60_000;
 
 export async function setupReminders(onTake: (scheduleId: string, scheduledAt: number, medicationId: string, qty: number) => void): Promise<() => void> {
   Notifications.setNotificationHandler({
@@ -57,6 +58,14 @@ export async function replanReminders(rows: TimelineRow[], meds: Map<string, Med
         sound: 'default',
       },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: CHANNEL },
+    });
+  }
+  // Reminders are planned only a week ahead (and iOS holds at most 64). If the app is not opened
+  // by then they would stop without a word, so the last one asks to open the app, which re-plans.
+  if (plan.length) {
+    await Notifications.scheduleNotificationAsync({
+      content: { title: t.reminder.keepAliveTitle, body: t.reminder.keepAliveBody, sound: 'default' },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: plan[plan.length - 1].at + KEEP_ALIVE_AFTER_MS, channelId: CHANNEL },
     });
   }
   return plan.length;

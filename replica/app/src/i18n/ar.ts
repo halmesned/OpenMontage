@@ -156,6 +156,8 @@ export const t = {
     tooMany: 'وصلت إلى حد الدعوات اليوم (٢٠). حاول غدًا.',
   },
   stub: { title: 'قيد البناء', body: 'هذه الشاشة ضمن الخطة ولم تُبنَ بعد.' },
-  reminder: { title: (name: string) => `حان موعد ${name}`, body: (qty: string) => `${qty} · اضغط «أُخذت» بعد تناولها` },
+  reminder: { title: (name: string) => `حان موعد ${name}`, body: (qty: string) => `${qty} · اضغط «أُخذت» بعد تناولها`,
+    keepAliveTitle: 'افتح مواظبة لتستمر التذكيرات',
+    keepAliveBody: 'جُدولت تذكيراتك حتى الآن فقط. افتح التطبيق مرة واحدة لنجدول الأسبوع القادم.' },
   error: { generic: 'حدث خطأ. حاول مرة أخرى.' },
 };

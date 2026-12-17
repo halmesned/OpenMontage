@@ -2448,9 +2448,9 @@
     "semantic_hash": ""
   },
   "replica/app/app.json": {
-    "mtime": 1797526796.9496024,
-    "seen": 1797526926.0273867,
-    "ast_hash": "39c93a044869dae80817889438061396",
+    "mtime": 1797527070.18652,
+    "seen": 1797527155.1700757,
+    "ast_hash": "6f83200b11f82b382fea0a4f83ef8e8c",
     "semantic_hash": ""
   },
   "replica/app/package.json": {
@@ -2580,9 +2580,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/i18n/ar.ts": {
-    "mtime": 1797518461.558559,
-    "seen": 1797519105.6817033,
-    "ast_hash": "cb38de8b9fc7c05f87ac01fd733ecbea",
+    "mtime": 1797527105.175993,
+    "seen": 1797527155.17132,
+    "ast_hash": "e1a12d92d9837b301a281e9c93f54bcc",
     "semantic_hash": ""
   },
   "replica/app/src/i18n/format.test.ts": {
@@ -2604,9 +2604,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/notify/reminders.native.ts": {
-    "mtime": 1797490648.0867887,
-    "seen": 1797490967.8275914,
-    "ast_hash": "244d74c98149387cdca98930fc610ace",
+    "mtime": 1797527105.175457,
+    "seen": 1797527155.1714253,
+    "ast_hash": "f35fe951c9f30246ee0b24aab8bb5343",
     "semantic_hash": ""
   },
   "replica/app/src/notify/reminders.ts": {
@@ -12795,6 +12795,18 @@
     "mtime": 1797518172.9122303,
     "seen": 1797519105.6823862,
     "ast_hash": "8b5b9f760c1bac013951ecfa1e6c483d",
+    "semantic_hash": ""
+  },
+  "replica/app/eas.json": {
+    "mtime": 1797527070.160885,
+    "seen": 1797527155.170246,
+    "ast_hash": "dcad47d52108b65831a8446226521ad6",
+    "semantic_hash": ""
+  },
+  "replica/TRY-ON-IPHONE.md": {
+    "mtime": 1797527115.2659602,
+    "seen": 1797527155.2052636,
+    "ast_hash": "09804eb08376addecbd7bb775605a527",
     "semantic_hash": ""
   },
   "remotion-composer/package-lock.json": {
