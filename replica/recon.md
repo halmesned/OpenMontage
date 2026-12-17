@@ -1,7 +1,7 @@
 # Recon map: Medisafe Medication Management (iOS)
 
 Scope: the core loop. Adding a med and its schedule, a reminder when a dose is due, logging the dose (take / skip / reschedule), refills, the adherence report, Medfriend (caregiver alerts), family profiles and measurements.
-For: a product to sell (a commercial app competing with Medisafe).
+For: a product to sell, first market Saudi Arabia and the Gulf (Arabic first).
 Date: 2026-12-17
 
 ## How reliable this is

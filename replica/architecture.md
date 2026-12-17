@@ -1,6 +1,6 @@
 # Architecture: (name to come, from /replica-brand), a rebuild of Medisafe's core features
 
-For: a commercial product to sell. Mobile-first (iOS + Android). Reminders run on the device.
+For: a commercial product to sell. **First market: Saudi Arabia and the Gulf.** Mobile-first (iOS + Android), Arabic-first. Reminders run on the device.
 Sources: `replica/recon.md`, `replica/features.csv`. Schema: `replica/schema.sql` (tested on Postgres 16, see the bottom).
 
 ## Stack
@@ -11,23 +11,53 @@ Sources: `replica/recon.md`, `replica/features.csv`. Schema: `replica/schema.sql
 | local storage | **expo-sqlite** (+ a sync layer, Drizzle on the device) | the dose log has to work offline; a reminder that waits for the network is a failed reminder |
 | web | **Next.js** (landing page + web caregiver dashboard later) | needed for /replica-launch; not in the vertical slice |
 | styling | NativeWind (Tailwind) from replica-design's tokens | one source of tokens for mobile and web |
-| database | **Postgres on Supabase** | RLS for health data, Realtime for family sync, Edge Functions and pg_cron in one place |
+| database | **Postgres + self-hosted Supabase on a cloud with a data centre in Saudi Arabia** | Supabase cloud has no Gulf region (see below). The schema and code stay the same; only where it is hosted changes |
 | auth | **Supabase Auth**: Sign in with Apple + Google + email OTP | Apple requires Sign in with Apple if you offer another social sign-in (App Store guideline 4.8) |
 | payments | **App Store / Google Play subscriptions via RevenueCat** (not Stripe) | Apple requires in-app purchase for selling digital features inside the app (guideline 3.1.1). Stripe is only for the web later. |
-| push | Expo Push → APNs / FCM | Medfriend alerts, and a silent push to re-plan reminders |
-| SMS | Twilio (could, later) | SMS alert to a Medfriend with no app; a cost per message, so a premium feature |
+| push | APNs / FCM directly (not through Expo Push) | one fewer intermediary outside the Kingdom; the payload carries no health data (see below) |
+| SMS | a local Saudi SMS provider with a registered sender ID (could, later) | SMS alert to a Medfriend with no app; a cost per message, so a premium feature |
 | email | Resend | invites, PDF reports, refill reminders |
 | jobs | **pg_cron + Supabase Edge Functions** | missed-dose detection and the alert queue live next to the data; no separate server |
 | PDF | rendered on the device (`expo-print`) | the health data does not leave the device to a third-party PDF service |
 | files | Supabase Storage (avatars only) | |
-| monitoring | Sentry (with health data scrubbed from events) | |
+| monitoring | Sentry self-hosted in the same region, or a hosted one with no health data at all | |
 
 One database, no microservices.
 
-**Needs verification before committing to a stack:**
-- Supabase and HIPAA: Supabase advertises a BAA on its paid plans with a HIPAA add-on. Check the current price and terms on supabase.com/pricing before signing with any US provider.
-- Data residency: if you sell in Saudi Arabia or the Gulf, PDPL and its regulations may require health data to be hosted inside the country. Check what the regulator (SDAIA) currently requires and whether a Supabase region in the Middle East is available, or use a local provider.
-- External payment links in the US App Store: Apple's rules changed after the Epic ruling in 2025. Check the current guidelines before bypassing in-app purchase.
+## The Saudi and Gulf market: what changes (searched 2026-12-17)
+
+**What I found (from the sources below; verify against the official texts with a lawyer):**
+
+1. **Saudi Arabia, PDPL**: health data is sensitive data. Transfer outside the Kingdom is allowed only on conditions (a permitted purpose, a level of protection no lower than the PDPL's, the minimum data necessary), and it needs a documented risk assessment before any continuous or wide transfer of sensitive data. SDAIA issued the Transfer Regulation (v2.0, August 2024), standard contractual clauses (September 2024) and a transfer risk-assessment guide (February 2025). These come from law-firm summaries; the official text is with SDAIA.
+2. **SFDA (medical devices)**: guide MDS-G-027 (August 2025) lists as an example of an app that is **not** a medical device: an app that reminds you to take medication without managing the dose or giving drug-specific recommendations. So the v1 core loop is likely outside the device regime. **Drug interactions, dose changes or dose recommendations could change the classification** and would need an SFDA determination and possibly a marketing authorisation (MDMA). The measurements and charts are not mentioned in what I read: ask the SFDA if in doubt.
+3. **UAE, Federal Law No. 2 of 2019** (ICT in the health fields): Article 13 forbids storing, processing or transferring health data outside the UAE except as approved, with exceptions in later decisions (Cabinet Decision 32/2020, Ministerial Decision 51/2021). Whether it applies to a consumer app with no health provider behind it is a question for a UAE lawyer. Practically: **you may need hosting inside the UAE too**, or delay the UAE.
+4. **Supabase**: no Saudi or UAE region in its official list as far as the results show; the closest is Mumbai. Region choice by itself is not a compliance guarantee, per Supabase itself.
+
+**Decisions that follow:**
+- **Host in the Kingdom** first: self-hosted Supabase (or plain Postgres + PostgREST + GoTrue) on a cloud with a data centre in Saudi Arabia. Which providers have a region inside the Kingdom now and with which certifications (e.g. CST cloud classification): **verify before choosing**.
+- **UAE as a second phase** with its own hosting, or after a legal opinion; Kuwait, Qatar, Bahrain and Oman: I did not research their laws; each needs checking.
+- **Nothing health-related in what leaves the Kingdom**: a Medfriend push says "Sara has a missed dose, open the app" with no drug name; the details are fetched from the server inside the Kingdom. Local reminders stay on the device. RevenueCat, Sentry and email get no health data.
+- **v1 stays a reminder and a log** with no dose or interaction recommendations, to stay inside the SFDA exclusion. Interactions stay "could", after a legal and regulatory determination.
+- **Arabic first**: RTL from day one, Arabic copy written natively (not translated), Arabic or Western numerals per the user's choice, a Hijri calendar alongside the Gregorian one in the report.
+- **Market ideas (not yet validated)**: a **Ramadan mode** that moves doses between iftar and suhoor; times **anchored to prayer times** (after Fajr, after Isha). These are features Medisafe does not show in the recon sources and may be a positioning angle: test them with /replica-entrepreneur.
+- **Payment**: in-app purchase via the App Store / Google Play (the local price tier in SAR), no external payment link.
+
+**Still needs verification:**
+- Whether a consumer app needs a separate licence from the Ministry of Health or NPHIES-related rules (not researched).
+- Whether SDAIA registration is required (one 2026 source mentions a proposed amendment to make it mandatory for those who transfer data abroad; its status is not confirmed).
+- The current list of cloud regions inside the Kingdom and the UAE.
+
+Sources:
+- [SDAIA: PDPL Implementing Regulation](https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf)
+- [Dentons: Saudi Arabia's framework for cross-border data transfers (May 2025)](https://www.dentons.com/en/insights/alerts/2025/may/15/saudi-arabias-framework-for-cross-border-data-transfers)
+- [PwC: KSA PDPL series, part 3 (2024)](https://www.pwc.com/m1/en/media-centre/2024/documents/PDPL-Part-3-EN.pdf)
+- [HFW: Cross-border data transfers in KSA](https://www.hfw.com/insights/cross-border-data-transfers-in-ksa-standard-contractual-clauses-vs-binding-common-rules/)
+- [SFDA: MDS-G-027 (August 2025)](https://www.sfda.gov.sa/sites/default/files/2025-08/MDS-G027.pdf)
+- [UAE Ministry of Justice: Federal Law No. 2 of 2019](https://elaws.moj.gov.ae/UAE-MOJ_LC-En/00_Health/UAE-LC-En_2019-02-06_00002_Kait.html?val=EL1)
+- [Al Tamimi: exemptions to the UAE health data transfer restrictions](https://tamimi.com/law-update-articles/setting-healthy-boundaries-regulated-exemptions-to-restrictions-on-the-transfer-the-health-data-outside-of-the-uae)
+- [Taylor Wessing: health data in the UAE (August 2021)](https://www.taylorwessing.com/en/insights-and-events/insights/2021/08/me-health-data-in-the-uae-how-the-health-data-law-works-what-it-protects-and-what-exemptions-exist)
+- [Supabase: available regions](https://supabase.com/docs/guides/platform/regions)
+- [Supabase: data residency and transfers FAQ](https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq)
 
 ## Schema
 
@@ -112,6 +142,7 @@ Only official APIs with your own keys: Expo Push, APNs/FCM, RevenueCat, Resend, 
 - **Medical liability:** the app does not give medical advice. A clear disclaimer, and no interactions or dose recommendations in v1. Interaction checks (could) may be regulated as SaMD in some countries; get a legal opinion first.
 - **Multi-tenancy:** the tenant is the profile; every query goes through `can_access_profile`.
 - **Arabic / RTL:** design right-to-left from day one (I18nManager); times and numbers formatted per locale.
+- **Data residency:** every service holding health data runs inside the Kingdom; anything outside (APNs/FCM, RevenueCat, the app stores) gets no drug names or readings.
 
 ## Build order
 
