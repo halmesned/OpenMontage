@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import { Stack, router } from 'expo-router';
 import { I18nManager, Platform, Pressable, View, ActivityIndicator } from 'react-native';
 import { ArrowRight } from 'lucide-react-native';
@@ -61,9 +63,16 @@ function Root() {
   );
 }
 
+// Keep the splash (logo on ivory, app.json) up until the Arabic font is ready, so the first screen
+// never flashes in a fallback font. A font error also lets the app through, in the system font.
+SplashScreen.preventAutoHideAsync().catch(() => {});
+SplashScreen.setOptions({ fade: true, duration: 300 });
+
 export default function Layout() {
-  const [loaded] = useFonts(fontFiles);
-  if (!loaded) return null;
+  const [loaded, fontError] = useFonts(fontFiles);
+  const ready = loaded || !!fontError;
+  useEffect(() => { if (ready) SplashScreen.hideAsync().catch(() => {}); }, [ready]);
+  if (!ready) return null;
   return (
     <DataProvider>
       <StatusBar style="dark" />

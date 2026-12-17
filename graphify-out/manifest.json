@@ -2448,15 +2448,15 @@
     "semantic_hash": ""
   },
   "replica/app/app.json": {
-    "mtime": 1797514087.717013,
-    "seen": 1797514303.048356,
-    "ast_hash": "073bc237d9399b4a50c89299ebc700ba",
+    "mtime": 1797524593.122465,
+    "seen": 1797524737.2442136,
+    "ast_hash": "92e5c3ca5d565dafed1558043540c4ba",
     "semantic_hash": ""
   },
   "replica/app/package.json": {
-    "mtime": 1797507746.1705372,
-    "seen": 1797508967.8901246,
-    "ast_hash": "39e9222c8b3de4db70e09fd7192a10b3",
+    "mtime": 1797524573.8134484,
+    "seen": 1797524737.2443783,
+    "ast_hash": "12907d22c0687260c5b03a2f72233d95",
     "semantic_hash": ""
   },
   "replica/app/src/app/(tabs)/_layout.tsx": {
@@ -2490,9 +2490,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/app/_layout.tsx": {
-    "mtime": 1797513014.6488385,
-    "seen": 1797513169.066797,
-    "ast_hash": "665f06411d7babb3cb97c6927e605548",
+    "mtime": 1797524593.1235535,
+    "seen": 1797524737.2446268,
+    "ast_hash": "aaa05849b36538d0c632be8ea0d52f9a",
     "semantic_hash": ""
   },
   "replica/app/src/app/dose/[key].tsx": {
@@ -10566,9 +10566,9 @@
     "semantic_hash": ""
   },
   "replica/build-log.md": {
-    "mtime": 1797519059.084283,
-    "seen": 1797519105.7360072,
-    "ast_hash": "847e2c2cd5f3d22d831de5904d0396a4",
+    "mtime": 1797524694.229759,
+    "seen": 1797524737.2823355,
+    "ast_hash": "a7e50a92e4ffa79d9e75083e31cff755",
     "semantic_hash": ""
   },
   "replica/design/components.md": {
@@ -12804,9 +12804,9 @@
     "semantic_hash": ""
   },
   "replica/app/package-lock.json": {
-    "mtime": 1797507693.346708,
-    "seen": 1797508967.939376,
-    "ast_hash": "810441123c5e27f57b94e08351357147",
+    "mtime": 1797524580.3617523,
+    "seen": 1797524737.2915864,
+    "ast_hash": "b2fd1f98d9fc44c90afec7cba7ef2c97",
     "semantic_hash": ""
   }
 }

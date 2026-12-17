@@ -47,4 +47,5 @@ Known issues:
 - Today: greeting with Gregorian and Hijri date, dark hero card with ring and next dose, doses grouped by part of day (الصباح / الظهر / المساء / الليل), «حان موعدها» highlight, floating add button.
 - Add medicine: form and colour picker with live preview; tap time picker (hour, 5-minute steps, ص/م) instead of typing.
 - Report: real ring and day-by-day bars. Account: initials avatar and icon rows. App icon, Android adaptive icons and favicon redrawn from the mark.
-- Not done: splash screen config (needs `expo-splash-screen`); final logo by a human brand designer is recommended.
+- Splash: `expo-splash-screen` (logo on ivory #FBF8F4, held until the Arabic font loads, then fades). Checked with a throwaway `expo prebuild`: Android and iOS splash resources generated.
+- Final logo by a human brand designer is recommended.
