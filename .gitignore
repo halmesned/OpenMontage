@@ -97,3 +97,6 @@ venv/
 
 # Backlot local cache (thumbnails)
 .backlot/
+
+# graphify local cache (regenerable)
+graphify-out/cache/
