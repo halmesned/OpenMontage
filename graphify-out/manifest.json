@@ -2454,9 +2454,9 @@
     "semantic_hash": ""
   },
   "replica/app/package.json": {
-    "mtime": 1797490457.648719,
-    "seen": 1797490967.8275704,
-    "ast_hash": "ca9dc1ea897d6b646d92db2df523484d",
+    "mtime": 1797496233.8321183,
+    "seen": 1797496338.7083278,
+    "ast_hash": "71773468f36973fb9a62139b18ab8d7a",
     "semantic_hash": ""
   },
   "replica/app/src/app/(tabs)/_layout.tsx": {
@@ -2478,9 +2478,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/app/(tabs)/more.tsx": {
-    "mtime": 1797490758.5316405,
-    "seen": 1797490967.8275735,
-    "ast_hash": "21d39d638e2652e07768a34c8c891069",
+    "mtime": 1797496086.9650285,
+    "seen": 1797496338.7083972,
+    "ast_hash": "a5b88dca7bb9c90fc8186d4808786e3e",
     "semantic_hash": ""
   },
   "replica/app/src/app/(tabs)/updates.tsx": {
@@ -2526,9 +2526,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/app/sign-in.tsx": {
-    "mtime": 1797490596.0810273,
-    "seen": 1797490967.8275797,
-    "ast_hash": "e216f820eb540cf9dce3c7d9def67a74",
+    "mtime": 1797496086.954427,
+    "seen": 1797496338.7085395,
+    "ast_hash": "8a66267805006886d2acb0ddafe5d4ba",
     "semantic_hash": ""
   },
   "replica/app/src/app/soon.tsx": {
@@ -2538,21 +2538,21 @@
     "semantic_hash": ""
   },
   "replica/app/src/data/DataContext.tsx": {
-    "mtime": 1797490425.1832964,
-    "seen": 1797490967.8275812,
-    "ast_hash": "3bb83d801df1890ef282c0825c478ae3",
+    "mtime": 1797496058.0177755,
+    "seen": 1797496338.7085612,
+    "ast_hash": "fbcdd5a11e621f66d503d64accc7bd87",
     "semantic_hash": ""
   },
   "replica/app/src/data/DataLayer.ts": {
-    "mtime": 1797490425.1789877,
-    "seen": 1797490967.827582,
-    "ast_hash": "bfea0d9e341e99c69871b83c83af2911",
+    "mtime": 1797496097.2312837,
+    "seen": 1797496338.7085671,
+    "ast_hash": "90673f496fe6fa5eb5bc941f15ad857c",
     "semantic_hash": ""
   },
   "replica/app/src/data/fakeData.ts": {
-    "mtime": 1797490425.1802185,
-    "seen": 1797490967.8275824,
-    "ast_hash": "808fa094f059164b9f00a1a281ae5700",
+    "mtime": 1797496097.2314675,
+    "seen": 1797496338.7085705,
+    "ast_hash": "d9f38930cae2fe176e74185efd87e94c",
     "semantic_hash": ""
   },
   "replica/app/src/data/uuid.ts": {
@@ -2592,9 +2592,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/i18n/ar.ts": {
-    "mtime": 1797490758.5309205,
-    "seen": 1797490967.8275878,
-    "ast_hash": "14557cdb78d39a8f293eb3ea7594587d",
+    "mtime": 1797496086.9479768,
+    "seen": 1797496338.7087235,
+    "ast_hash": "b4bf47fb8358b7d503a2776c44d09917",
     "semantic_hash": ""
   },
   "replica/app/src/i18n/format.test.ts": {
@@ -2610,9 +2610,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/notify/ReminderSync.tsx": {
-    "mtime": 1797490648.0875452,
-    "seen": 1797490967.8275905,
-    "ast_hash": "ce1574ddaf58bc517269c07c7e217195",
+    "mtime": 1797496097.231827,
+    "seen": 1797496338.708767,
+    "ast_hash": "44fccbc4b48b9e016c4c0376870f414b",
     "semantic_hash": ""
   },
   "replica/app/src/notify/reminders.native.ts": {
@@ -2688,9 +2688,9 @@
     "semantic_hash": ""
   },
   "replica/app/tsconfig.json": {
-    "mtime": 1797490248.6557522,
-    "seen": 1797490967.8276012,
-    "ast_hash": "a5df9ddad82c56de332cbb7d00dd294b",
+    "mtime": 1797495995.8081098,
+    "seen": 1797496338.7090368,
+    "ast_hash": "927c34c923bc509e235ccb37874acc02",
     "semantic_hash": ""
   },
   "replica/design/build_tokens.py": {
@@ -10584,9 +10584,9 @@
     "semantic_hash": ""
   },
   "replica/build-log.md": {
-    "mtime": 1797490933.149984,
-    "seen": 1797490967.828688,
-    "ast_hash": "d7fe0d7165ec65c2e1d10f432799d81b",
+    "mtime": 1797496302.5348306,
+    "seen": 1797496338.7356884,
+    "ast_hash": "04bc8e9cb98e449f437e317ad160652f",
     "semantic_hash": ""
   },
   "replica/design/components.md": {
@@ -12144,80 +12144,80 @@
     "semantic_hash": ""
   },
   "replica/clone-screens/S01-1440.png": {
-    "mtime": 1797490908.3947349,
-    "seen": 1797490967.8288832,
-    "ast_hash": "d030e5656372d4f09e90b869c23e99ce",
+    "mtime": 1797496165.672116,
+    "seen": 1797496338.741016,
+    "ast_hash": "2ab07150b7961bb4def757a5545f96f7",
     "semantic_hash": ""
   },
   "replica/clone-screens/S01-after.png": {
-    "mtime": 1797490902.2227345,
-    "seen": 1797490967.828884,
-    "ast_hash": "3dedb11d7a95604d6a8fda07ce165477",
+    "mtime": 1797496159.4161158,
+    "seen": 1797496338.7410178,
+    "ast_hash": "face9985903e34c57b04145662479142",
     "semantic_hash": ""
   },
   "replica/clone-screens/S01-empty.png": {
-    "mtime": 1797490889.8707342,
-    "seen": 1797490967.8288848,
+    "mtime": 1797496146.7841153,
+    "seen": 1797496338.7410195,
     "ast_hash": "0088a7238f01b3c24ea3bf21eeb6f5ee",
     "semantic_hash": ""
   },
   "replica/clone-screens/S01-filled.png": {
-    "mtime": 1797490897.6227343,
-    "seen": 1797490967.8288858,
-    "ast_hash": "35d0f9c1bd3e36da3a478a45eb90ef9e",
+    "mtime": 1797496154.7681155,
+    "seen": 1797496338.7410207,
+    "ast_hash": "65ace9cfa90bbe70e7948e77ae89312f",
     "semantic_hash": ""
   },
   "replica/clone-screens/S01-long-name.png": {
-    "mtime": 1797490910.318735,
-    "seen": 1797490967.8288865,
-    "ast_hash": "0006d8b0751c06105ed6409459b4ef0e",
+    "mtime": 1797496167.568116,
+    "seen": 1797496338.741022,
+    "ast_hash": "f775e96c0001828e2eacec09eca1c8e9",
     "semantic_hash": ""
   },
   "replica/clone-screens/S02-dose-card.png": {
-    "mtime": 1797490898.5867343,
-    "seen": 1797490967.8288872,
-    "ast_hash": "d4b8c6ba11a8ee43c10cb59645867cd1",
+    "mtime": 1797496155.7401156,
+    "seen": 1797496338.741024,
+    "ast_hash": "938776f5b1327d85f6faf159902ed5b5",
     "semantic_hash": ""
   },
   "replica/clone-screens/S03-reschedule.png": {
-    "mtime": 1797490900.4907346,
-    "seen": 1797490967.8288877,
-    "ast_hash": "e8c3d485ba0ff914cfdf7d9e4f8aa45a",
+    "mtime": 1797496157.6641157,
+    "seen": 1797496338.7410257,
+    "ast_hash": "b3b61ad4006aa4b11918288daff26b9d",
     "semantic_hash": ""
   },
   "replica/clone-screens/S05-filled.png": {
-    "mtime": 1797490903.9227345,
-    "seen": 1797490967.8288887,
-    "ast_hash": "641a9d776679b46b09fbfa256373b876",
+    "mtime": 1797496161.1481159,
+    "seen": 1797496338.7410276,
+    "ast_hash": "fb05fb6a1992f5c537f289b2f0af6d42",
     "semantic_hash": ""
   },
   "replica/clone-screens/S06-partial.png": {
-    "mtime": 1797490904.8867347,
-    "seen": 1797490967.8288894,
-    "ast_hash": "fa886e58f979d04dabb66ddbaec5ec93",
+    "mtime": 1797496162.1121159,
+    "seen": 1797496338.7410288,
+    "ast_hash": "2099cc602d1861f1102b64f07e75714e",
     "semantic_hash": ""
   },
   "replica/clone-screens/S07-errors.png": {
-    "mtime": 1797490895.9067342,
-    "seen": 1797490967.82889,
+    "mtime": 1797496153.0041156,
+    "seen": 1797496338.7410307,
     "ast_hash": "6530b09bf5786cfd4db67cd1a233e027",
     "semantic_hash": ""
   },
   "replica/clone-screens/S07-filled.png": {
-    "mtime": 1797490891.7067342,
-    "seen": 1797490967.8288908,
-    "ast_hash": "50b499fd46a9c731cdf529e16befef24",
+    "mtime": 1797496148.6521153,
+    "seen": 1797496338.741032,
+    "ast_hash": "4cb69777453b7aedcde1d604e29f00ab",
     "semantic_hash": ""
   },
   "replica/clone-screens/S12-report.png": {
-    "mtime": 1797490906.6227348,
-    "seen": 1797490967.8288918,
-    "ast_hash": "df34132b1f569df1b7bfae7a5f5de813",
+    "mtime": 1797496163.8521159,
+    "seen": 1797496338.7410333,
+    "ast_hash": "72ef84824022a635c143c7d8a04dd96c",
     "semantic_hash": ""
   },
   "replica/clone-screens/S20-error.png": {
-    "mtime": 1797490888.902734,
-    "seen": 1797490967.828893,
+    "mtime": 1797496145.7921152,
+    "seen": 1797496338.741035,
     "ast_hash": "885e1a2a631dfd2f4da0c2d13762ff1e",
     "semantic_hash": ""
   },
@@ -12473,6 +12473,90 @@
     "ast_hash": "4ebcfbdc776edd9769b735fa684bccb8",
     "semantic_hash": ""
   },
+  "replica/app/src/data/mappers.test.ts": {
+    "mtime": 1797496058.0051615,
+    "seen": 1797496338.7085724,
+    "ast_hash": "ea73110c0d7feafbe0a480834e3d7275",
+    "semantic_hash": ""
+  },
+  "replica/app/src/data/mappers.ts": {
+    "mtime": 1797496058.000112,
+    "seen": 1797496338.7085745,
+    "ast_hash": "d569732d5f9e386adb6427b147970dc3",
+    "semantic_hash": ""
+  },
+  "replica/app/src/data/supabaseData.ts": {
+    "mtime": 1797496097.2316427,
+    "seen": 1797496338.7085764,
+    "ast_hash": "86fcf4eae1a959da1bc4792e1a09a509",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/_shared/messages.ts": {
+    "mtime": 1797495978.1826172,
+    "seen": 1797496338.7090223,
+    "ast_hash": "efcc71ef9f771f5e9f6d8a8d416f7008",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/_shared/providers.ts": {
+    "mtime": 1797495978.1870599,
+    "seen": 1797496338.7090242,
+    "ast_hash": "ac732484bd5984972881d6d4a55849ab",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/_shared/revenuecat.ts": {
+    "mtime": 1797495978.1857157,
+    "seen": 1797496338.7090263,
+    "ast_hash": "0a2b1f8790fab80ccd46934fda6a88d8",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/_shared/sendAlerts.ts": {
+    "mtime": 1797495978.184392,
+    "seen": 1797496338.709028,
+    "ast_hash": "cc1cf838e4c575c3736b22f7faa178f0",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/_shared/shared.test.ts": {
+    "mtime": 1797495978.192489,
+    "seen": 1797496338.7090294,
+    "ast_hash": "994f5db0591af8963b76fcaf0eed0ba1",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/deno.json": {
+    "mtime": 1797496233.9759588,
+    "seen": 1797496338.7090309,
+    "ast_hash": "e8ec8b1dab5ea7fbdad3dc50c1276bf7",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/revenuecat-webhook/index.ts": {
+    "mtime": 1797495978.190078,
+    "seen": 1797496338.7090325,
+    "ast_hash": "b1d5799c9b838b2e4b7b932dd6e9491f",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/functions/send-alerts/index.ts": {
+    "mtime": 1797495978.1886344,
+    "seen": 1797496338.7090337,
+    "ast_hash": "d20430c2ff0e8303752f527bc4da0107",
+    "semantic_hash": ""
+  },
+  "replica/app/supabase/tests/run.sh": {
+    "mtime": 1797496258.3018491,
+    "seen": 1797496338.7090352,
+    "ast_hash": "1966ce8d4afb05d836259c91f5ca3fce",
+    "semantic_hash": ""
+  },
+  "replica/backend.md": {
+    "mtime": 1797496291.4441204,
+    "seen": 1797496338.7356849,
+    "ast_hash": "8adf4b82375852aa6e7a5c286110c549",
+    "semantic_hash": ""
+  },
+  "replica/clone-screens/S20-otp-error.png": {
+    "mtime": 1797496214.6193237,
+    "seen": 1797496338.741037,
+    "ast_hash": "26caac1d8c025d374ce2b34fab55a66f",
+    "semantic_hash": ""
+  },
   "remotion-composer/package-lock.json": {
     "mtime": 1797483834.4235413,
     "seen": 1797490967.8289895,
@@ -12480,9 +12564,9 @@
     "semantic_hash": ""
   },
   "replica/app/package-lock.json": {
-    "mtime": 1797490457.7307186,
-    "seen": 1797490967.82899,
-    "ast_hash": "50d98ab33b9fef9a68a5e38c7d744ad2",
+    "mtime": 1797496233.9081185,
+    "seen": 1797496338.742061,
+    "ast_hash": "16f4aaa1e589a63cf85132e53a5e1f9e",
     "semantic_hash": ""
   }
 }
