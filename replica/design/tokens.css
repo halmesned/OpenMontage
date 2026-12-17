@@ -1,0 +1,79 @@
+/* generated from tokens.json by build_tokens.py - do not edit */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f4f4;
+  --color-surface-raised: #ffffff;
+  --color-border: #e7e2e3;
+  --color-border-input: #8a8183;
+  --color-text: #1c1416;
+  --color-text-muted: #655b5e;
+  --color-accent: #7b1e34;
+  --color-accent-hover: #631729;
+  --color-accent-soft: #f6e9ec;
+  --color-on-accent: #ffffff;
+  --color-focus: #7b1e34;
+  --color-danger: #c4261d;
+  --color-danger-soft: #fdeceb;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e8f5ee;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fdf3e1;
+  --color-overlay: #1c1416;
+  --pill-white: #f4f1ec;
+  --pill-yellow: #e9c46a;
+  --pill-orange: #e9883a;
+  --pill-red: #d1495b;
+  --pill-pink: #e8a0b4;
+  --pill-purple: #8e6bbf;
+  --pill-blue: #4f86c6;
+  --pill-green: #5aa469;
+  --pill-brown: #8c6a4f;
+  --pill-grey: #9a9496;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 12px;
+  --leading-xs: 18px;
+  --weight-xs: 500;
+  --text-sm: 14px;
+  --leading-sm: 22px;
+  --weight-sm: 400;
+  --text-base: 16px;
+  --leading-base: 26px;
+  --weight-base: 400;
+  --text-lg: 20px;
+  --leading-lg: 30px;
+  --weight-lg: 600;
+  --text-xl: 28px;
+  --leading-xl: 40px;
+  --weight-xl: 700;
+  --text-display: 34px;
+  --leading-display: 48px;
+  --weight-display: 700;
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(28,20,22,.06), 0 1px 3px rgba(28,20,22,.10);
+  --shadow-pop: 0 12px 32px rgba(28,20,22,.18);
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(.2,.8,.2,1);
+  --header-height: 56px;
+  --tab-bar-height: 64px;
+  --touch-target-min: 44px;
+  --content-max-width: 640px;
+  --gutter: 16px;
+}
+
+html { direction: rtl; }
+body { font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-base); color: var(--color-text); background: var(--color-bg); }
+@media (prefers-reduced-motion: reduce) { :root { --motion-fast: 0ms; --motion-base: 0ms; } }

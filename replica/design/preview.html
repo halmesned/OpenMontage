@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام التصميم: معاينة المكوّنات</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-surface); }
+  .wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: var(--space-5); padding: var(--space-5); max-width: 1200px; margin-inline: auto; }
+  h1 { font-size: var(--text-xl); line-height: var(--leading-xl); margin: var(--space-5) var(--space-5) 0; }
+  h2 { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); font-weight: 600; margin: 0 0 var(--space-3); }
+  .panel { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4); }
+  .row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+  svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mirror { transform: scaleX(-1); }
+
+  .btn { font: inherit; font-weight: 600; height: 44px; padding-inline: var(--space-4); border-radius: var(--radius-md); border: 0; display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; transition: background var(--motion-fast) var(--motion-ease); }
+  .btn:focus-visible, .act button:focus-visible, .seg button:focus-visible, input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .primary { background: var(--color-accent); color: var(--color-on-accent); } .primary:hover { background: var(--color-accent-hover); }
+  .secondary { background: var(--color-accent-soft); color: var(--color-accent); }
+  .ghost { background: transparent; color: var(--color-accent); }
+  .danger { background: var(--color-danger); color: var(--color-on-accent); }
+  .btn[disabled] { opacity: .4; cursor: not-allowed; }
+
+  .header { background: var(--color-accent); color: var(--color-on-accent); height: var(--header-height); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--space-4); border-radius: var(--radius-md); font-weight: 600; }
+
+  .sheet { background: var(--color-surface-raised); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); padding: var(--space-4); text-align: center; }
+  .sheet .tools { display: flex; justify-content: space-between; color: var(--color-text-muted); }
+  .pill { width: 48px; height: 48px; border-radius: 50%; margin: var(--space-2) auto; position: relative; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
+  .pill .badge { position: absolute; inset-block-start: -2px; inset-inline-end: -2px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-success); color: #fff; display: grid; place-items: center; }
+  .pill .badge svg { width: 12px; height: 12px; stroke-width: 3; }
+  .name { font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: 600; }
+  .meta { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .act { display: flex; justify-content: space-around; margin-top: var(--space-4); }
+  .act button { background: none; border: 0; font: inherit; color: var(--color-accent); display: grid; justify-items: center; gap: var(--space-1); font-size: var(--text-sm); cursor: pointer; border-radius: var(--radius-md); padding: var(--space-1); }
+  .act .c { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--color-surface); }
+  .act .take .c { background: var(--color-accent); color: var(--color-on-accent); }
+
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-pill); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 500; }
+  .chip svg { width: 14px; height: 14px; }
+  .taken { background: var(--color-success-soft); color: var(--color-success); }
+  .missed { background: var(--color-danger-soft); color: var(--color-danger); }
+  .skipped { background: var(--color-surface); color: var(--color-text-muted); }
+  .pending { background: var(--color-accent-soft); color: var(--color-accent); }
+  .low { background: var(--color-warning-soft); color: var(--color-warning); }
+
+  .tl { display: grid; grid-template-columns: 64px 32px 1fr auto; gap: var(--space-3); align-items: center; padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
+  .tl:last-child { border-bottom: 0; }
+  .tl.due { background: var(--color-accent-soft); border-radius: var(--radius-md); padding-inline: var(--space-2); }
+  .tl .t { font-weight: 600; } .tl .dot { width: 28px; height: 28px; border-radius: 50%; }
+
+  .ringwrap { display: flex; align-items: center; gap: var(--space-4); }
+  .ring { width: 96px; height: 96px; border-radius: 50%; background: conic-gradient(var(--color-accent) 0 92%, var(--color-border) 0); display: grid; place-items: center; }
+  .ring span { width: 76px; height: 76px; border-radius: 50%; background: var(--color-bg); display: grid; place-items: center; font-weight: 700; font-size: var(--text-lg); }
+
+  .seg { display: flex; background: var(--color-surface); border-radius: var(--radius-md); padding: 4px; }
+  .seg button { flex: 1; font: inherit; border: 0; background: none; color: var(--color-text-muted); padding: 8px; border-radius: var(--radius-sm); }
+  .seg .on { background: var(--color-bg); color: var(--color-accent); font-weight: 600; box-shadow: var(--shadow-card); }
+
+  label { display: block; font-weight: 600; font-size: var(--text-sm); margin-bottom: var(--space-1); }
+  input { font: inherit; width: 100%; height: 44px; border: 1px solid var(--color-border-input); border-radius: var(--radius-md); padding-inline: var(--space-3); background: var(--color-bg); color: var(--color-text); }
+  .err input { border-color: var(--color-danger); } .err small { color: var(--color-danger); }
+  small { display: block; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-xs); }
+
+  .tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--color-border); padding-top: var(--space-2); }
+  .tabs div { display: grid; justify-items: center; gap: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+  .tabs .on { color: var(--color-accent); font-weight: 600; }
+
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+  .sw div { border-radius: var(--radius-sm); height: 56px; padding: 6px; font-size: 11px; display: flex; align-items: flex-end; border: 1px solid var(--color-border); }
+</style>
+</head>
+<body>
+<h1>نظام التصميم: العنّابي</h1>
+<div class="wrap">
+
+  <section class="panel">
+    <h2>الألوان (الأدوار)</h2>
+    <div class="sw">
+      <div style="background:var(--color-accent);color:#fff">accent</div>
+      <div style="background:var(--color-accent-hover);color:#fff">accent-hover</div>
+      <div style="background:var(--color-accent-soft);color:var(--color-accent)">accent-soft</div>
+      <div style="background:var(--color-surface)">surface</div>
+      <div style="background:var(--color-success);color:#fff">success</div>
+      <div style="background:var(--color-danger);color:#fff">danger</div>
+      <div style="background:var(--color-warning);color:#fff">warning</div>
+      <div style="background:var(--color-text);color:#fff">text</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>الأزرار</h2>
+    <div class="row">
+      <button class="btn primary"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة دواء</button>
+      <button class="btn secondary">إرسال التقرير</button>
+      <button class="btn ghost">إلغاء</button>
+      <button class="btn danger">حذف الدواء</button>
+      <button class="btn primary" disabled>حفظ</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>شريط العنوان</h2>
+    <div class="header">
+      <svg viewBox="0 0 24 24" class="mirror"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>تقرير الالتزام</span>
+      <span>إرسال</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>بطاقة الجرعة</h2>
+    <div class="sheet">
+      <div class="tools">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span class="row" style="gap:12px"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
+      </div>
+      <div class="pill" style="background:var(--pill-red)"></div>
+      <div class="name">سيمفاستاتين ٥ ملغ</div>
+      <div class="meta">موعدها ٨:٢٠ ص اليوم · حبة واحدة</div>
+      <div class="act">
+        <button><span class="c"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></span>تخطٍّ</button>
+        <button class="take"><span class="c"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>أُخذت</button>
+        <button><span class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg></span>تأجيل</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>الخط الزمني لليوم</h2>
+    <div class="tl"><span class="t">٨:٢٠ ص</span><span class="dot" style="background:var(--pill-white);border:1px solid var(--color-border)"></span><span>لوراتادين ١٠ ملغ</span><span class="chip taken"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>أُخذت</span></div>
+    <div class="tl due"><span class="t">١٢:٠٠ م</span><span class="dot" style="background:var(--pill-red)"></span><span>سيمفاستاتين ٥ ملغ</span><span class="chip pending"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الآن</span></div>
+    <div class="tl"><span class="t">٦:٣٠ م</span><span class="dot" style="background:var(--pill-yellow)"></span><span>مونتيلوكاست ١٠ ملغ</span><span class="chip missed"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>فائتة</span></div>
+    <div class="tl"><span class="t">٩:٠٠ م</span><span class="dot" style="background:var(--pill-blue)"></span><span>ميتفورمين ٥٠٠ ملغ</span><span class="chip low">! المخزون منخفض</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>تقرير الالتزام</h2>
+    <div class="seg" role="tablist"><button class="on" role="tab" aria-selected="true">هذا الأسبوع</button><button role="tab">الشهر</button><button role="tab">مخصص</button></div>
+    <div class="ringwrap" style="margin-top:16px">
+      <div class="ring" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><span>٩٢٪</span></div>
+      <div><div class="name">التزام هذا الأسبوع</div><div class="meta">١١–١٧ ديسمبر · ٢٣ أُخذت · ٢ فائتة</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>حقول الإدخال</h2>
+    <label for="n">اسم الدواء</label><input id="n" value="سيمفاستاتين"><small>كما هو مكتوب على العلبة</small>
+    <div class="err" style="margin-top:12px"><label for="d">الجرعة</label><input id="d" value=""><small>أدخل الجرعة بالأرقام</small></div>
+  </section>
+
+  <section class="panel">
+    <h2>شريط التبويب</h2>
+    <div class="tabs">
+      <div class="on"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>التحديثات</div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/></svg>أدويتي</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>المزيد</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
