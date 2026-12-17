@@ -23,3 +23,13 @@ Known issues:
 - Web only: the stack header's back arrow is not mirrored in RTL (native mirrors it with `forceRTL`).
 - Native RTL (`I18nManager.forceRTL`) applies after the first app reload.
 - Taking a dose from the notification writes locally; there is no server to sync to yet.
+
+## Backend (2026-12-17)
+
+| part | state | notes |
+| --- | --- | --- |
+| migrations + RLS | done | 4 migrations; 41 SQL checks + seed pass on Postgres 16 with an auth stand-in (`supabase/tests/run.sh`) |
+| jobs | done | materialise, detect_missed, refill_low, expire_invites: idempotent; scheduled by pg_cron where available |
+| send-alerts, revenuecat-webhook | done (not deployed) | logic unit-tested; Deno type-check passes |
+| app on Supabase | partial | data layer + email-code sign-in + account deletion; not run against a real server (no Docker, no account here) |
+| push token registration, Apple/Google sign-in, paywall | not done | need your EAS project, Apple / Google / RevenueCat setup |

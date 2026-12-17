@@ -1,5 +1,5 @@
 feature,area,priority,original,clone,notes
-Sign up and sync the account across devices,onboarding,must,yes,partial,inferred (S20); sync implied by family real-time sync | slice: local name-only profile; no real auth or sync until replica-backend
+Sign up and sync the account across devices,onboarding,must,yes,partial,inferred (S20); sync implied by family real-time sync | slice: local name-only profile; no real auth or sync until replica-backend | backend: email-code sign-in + Supabase data layer written; not yet run against a real Supabase
 Add a medication (name strength form instructions),medications,must,yes,partial,S06 S07 | name strength instructions stock colour; form fixed to pill; single-screen form not the stepper
 Daily schedule with multiple times and quantity per time,schedule,must,yes,yes,"S06 ""Every Day, 12:00 (Take 1)"" | S07; tested in schedule.test.ts"
 Other schedule types (weekdays every N days as needed),schedule,must,inferred,partial,not seen; standard for the category | logic done and tested; no UI to choose them yet
@@ -10,15 +10,15 @@ Daily timeline on Home,home,must,inferred,yes,Home tab seen; content not seen | 
 Medications list and medication detail (last taken next reminder),medications,must,yes,partial,S05 S06 | list done; detail shows last taken but not next reminder
 Edit and delete a medication,medications,must,yes,no,S02 icons; S06 Edit
 Adherence report by period and medication with percentage,reports,must,yes,partial,S12 | last 7 days all meds; no period or medication filter
-Mark a dose missed automatically when not logged,doses,must,inferred,yes,S12 MISSED groups | computed on the client after 60 min grace; server job comes with backend
+Mark a dose missed automatically when not logged,doses,must,inferred,yes,"S12 MISSED groups | computed on the client after 60 min grace; server job comes with backend | backend: detect_missed job every 5 min, tested"
 Time-zone handling while travelling,reminders,must,yes,partial,listing | local/fixed modes and DST logic tested; no UI to pick fixed mode
-Data privacy and encryption for health data,security,must,yes,no,legal requirement not a visible feature
-Refill: stock count and low-stock reminder,refills,should,yes,no,listing and S06 Refill
+Data privacy and encryption for health data,security,must,yes,partial,"legal requirement not a visible feature | backend: RLS on all tables (tested), audit log, delete + export, no health data in push/email; encryption at rest depends on the KSA host"
+Refill: stock count and low-stock reminder,refills,should,yes,partial,listing and S06 Refill | backend: stock trigger + refill_low job tested; no refill screen
 Add an unscheduled dose,doses,should,yes,no,S06 Add Dose
 Send the report as PDF,reports,should,yes,no,listing; S12 Send
 Family profiles (dependents) and switching between them,family,should,yes,no,listing; S04 avatar
-Invite a Medfriend,caregivers,should,yes,no,S14
-Missed-dose alert to the Medfriend,caregivers,should,yes,no,S14; needs a server job
+Invite a Medfriend,caregivers,should,yes,partial,S14 | backend: create_invite / accept_invite tested; no UI yet
+Missed-dose alert to the Medfriend,caregivers,should,yes,partial,S14; needs a server job | backend: job + sender with retries tested; needs invite UI and push token registration
 Measurements: log and chart (glucose pressure weight pulse temperature),measurements,should,yes,no,S15 and listing
 Medication adherence dots on the measurement chart,measurements,should,yes,no,S15
 Pill shape and color,medications,should,yes,partial,S02 S06 S12 | colour yes; shape no
@@ -30,7 +30,7 @@ Drug interaction warnings,safety,could,yes,no,US only in the original; needs a l
 Updates feed with dismissable cards,content,could,yes,no,S04; your own content
 Info about each medication (article video),content,could,yes,no,S10; your own content only
 Import medications from Apple Health Records,integrations,could,yes,no,US only; needs an Apple entitlement
-Real-time sync between two family devices,family,could,yes,no,listing
+Real-time sync between two family devices,family,could,yes,partial,listing | backend: Realtime subscription on dose_events coded; untested without a server
 Skip reason,doses,could,inferred,no,guess
 Character voice reminder tones,reminders,could,yes,skip,licensed characters and voices (Darth Vader Elsa etc.)
 The original's educational videos and articles,content,could,yes,skip,content owned or licensed by Medisafe

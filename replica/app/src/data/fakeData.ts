@@ -27,6 +27,10 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
   }
 
   return {
+    authMode: 'local' as const,
+    async requestCode() { throw new Error('not available in local mode'); },
+    async verifyCode() { throw new Error('not available in local mode'); },
+    async deleteAccount() { store = empty(); await AsyncStorage.removeItem(KEY); listeners.forEach((l) => l()); },
     async getSession() { return (await load()).session; },
     async signIn(displayName, timezone) {
       const s = await load();
@@ -79,6 +83,7 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
       await save();
       return next;
     },
+    async updateTimezone(_profileId, tz) { const s = await load(); if (s.session && s.session.profile.timezone !== tz) { s.session.profile.timezone = tz; await save(); } },
     subscribe(l) { listeners.add(l); return () => { listeners.delete(l); }; },
   };
 }

@@ -1,8 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { DataLayer, Session } from './DataLayer';
 import { createFakeData } from './fakeData';
+import { createSupabaseData } from './supabaseData';
 
-const data: DataLayer = createFakeData();
+// EXPO_PUBLIC_* values are public by design (bundled into the app). Only the anon key goes here; never the service-role key.
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const data: DataLayer = url && anonKey ? createSupabaseData(url, anonKey) : createFakeData();
 
 interface Ctx { data: DataLayer; session: Session | null; ready: boolean; version: number; refreshSession: () => Promise<void> }
 const DataCtx = createContext<Ctx | null>(null);

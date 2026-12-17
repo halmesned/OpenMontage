@@ -1,4 +1,5 @@
 // S17 More: entry points. Medfriend (S14), measurements (S15), family (S18), settings (S19) are stubs for now.
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
@@ -19,6 +20,8 @@ const items: { label: string; href: '/report' | '/soon' }[] = [
 
 export default function More() {
   const { data, session } = useData();
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
   return (
     <Screen>
       <Text variant="sm" color="text-muted">{session?.displayName}</Text>
@@ -33,6 +36,11 @@ export default function More() {
         ))}
       </Card>
       <View><Button label={t.more.signOut} variant="ghost" onPress={() => data.signOut()} /></View>
+      <Card>
+        {confirm ? <Text variant="sm" color="danger" accessibilityLiveRegion="assertive">{t.more.deleteConfirm}</Text> : null}
+        <Button label={confirm ? t.more.deleteNow : t.more.deleteAccount} variant={confirm ? 'danger' : 'ghost'} loading={busy}
+          onPress={async () => { if (!confirm) { setConfirm(true); return; } setBusy(true); try { await data.deleteAccount(); } finally { setBusy(false); } }} />
+      </Card>
     </Screen>
   );
 }

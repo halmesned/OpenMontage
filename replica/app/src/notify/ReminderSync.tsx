@@ -23,5 +23,6 @@ export function ReminderSync() {
   }, [data, session]);
 
   useEffect(() => { if (value) replanReminders(value.rows, value.meds, tz); }, [value, tz]);
+  useEffect(() => { if (session && session.profile.timezone !== tz) data.updateTimezone(session.profile.id, tz).catch(() => {}); }, [data, session, tz]);
   return null;
 }
