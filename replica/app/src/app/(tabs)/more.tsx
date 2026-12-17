@@ -1,0 +1,38 @@
+// S17 More: entry points. Medfriend (S14), measurements (S15), family (S18), settings (S19) are stubs for now.
+import { Pressable, View } from 'react-native';
+import { router } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
+import { useData } from '../../data/DataContext';
+import { Screen, Card } from '../../ui/Screen';
+import { Text } from '../../ui/Text';
+import { Button } from '../../ui/Button';
+import { tokens } from '../../theme/tokens';
+import { t } from '../../i18n/ar';
+
+const items: { label: string; href: '/report' | '/soon' }[] = [
+  { label: t.more.report, href: '/report' },
+  { label: t.more.medfriend, href: '/soon' },
+  { label: t.more.measurements, href: '/soon' },
+  { label: t.more.family, href: '/soon' },
+  { label: t.more.settings, href: '/soon' },
+];
+
+export default function More() {
+  const { data, session } = useData();
+  return (
+    <Screen>
+      <Text variant="sm" color="text-muted">{session?.displayName}</Text>
+      <Card style={{ gap: 0, paddingVertical: tokens.space[1] }}>
+        {items.map((it, i) => (
+          <Pressable key={it.label} accessibilityRole="link" onPress={() => router.push(it.href)}
+            style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, borderBottomWidth: i < items.length - 1 ? 1 : 0, borderBottomColor: tokens.color.border }}>
+            <Text style={{ flex: 1 }}>{it.label}</Text>
+            {it.href === '/soon' ? <Text variant="xs" color="text-muted">{t.more.soon} </Text> : null}
+            <ChevronLeft size={20} color={tokens.color['text-muted']} />
+          </Pressable>
+        ))}
+      </Card>
+      <View><Button label={t.more.signOut} variant="ghost" onPress={() => data.signOut()} /></View>
+    </Screen>
+  );
+}

@@ -37,3 +37,21 @@ js = ("// generated from tokens.json by build_tokens.py - do not edit\n"
       "module.exports = " + json.dumps(theme, indent=2, ensure_ascii=False) + ";\n")
 open(os.path.join(here, "tailwind.tokens.js"), "w", encoding="utf-8").write(js)
 print("wrote tokens.css and tailwind.tokens.js")
+
+# React Native theme (hex values; RN has no CSS variables)
+rn = {
+    "color": skip(t["color"]),
+    "pill": skip(t["pill-palette"]),
+    "type": {k: {"size": v["size"], "line": v["line"], "weight": str(v["weight"])} for k, v in skip(t["type"]).items()},
+    "space": t["space"],
+    "radius": t["radius"],
+    "layout": {k: v for k, v in skip(t["layout"]).items() if k != "direction"},
+    "motion": {k: int(v[:-2]) for k, v in t["motion"].items() if v.endswith("ms")},
+}
+ts_path = os.path.join(here, "..", "app", "src", "theme", "tokens.ts")
+os.makedirs(os.path.dirname(ts_path), exist_ok=True)
+open(ts_path, "w", encoding="utf-8").write(
+    "// generated from replica/design/tokens.json by build_tokens.py - do not edit\n"
+    "export const tokens = " + json.dumps(rn, indent=2, ensure_ascii=False) + " as const;\n"
+    "export type ColorRole = keyof typeof tokens.color;\nexport type PillColor = keyof typeof tokens.pill;\n")
+print("wrote app/src/theme/tokens.ts")
