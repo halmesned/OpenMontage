@@ -14,15 +14,22 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
   let store: Store | null = null;
   const listeners = new Set<() => void>();
 
+  // Storage can be missing or throw (private mode, sandboxed preview frames): fall back to memory.
+  const storage = {
+    async get() { try { return await AsyncStorage.getItem(KEY); } catch { return null; } },
+    async set(v: string) { try { await AsyncStorage.setItem(KEY, v); } catch { /* memory only */ } },
+    async remove() { try { await AsyncStorage.removeItem(KEY); } catch { /* memory only */ } },
+  };
+
   async function load(): Promise<Store> {
     if (store) return store;
-    const raw = await AsyncStorage.getItem(KEY);
+    const raw = await storage.get();
     store = raw ? (JSON.parse(raw) as Store) : empty();
     if (!raw && seed) seed(store);
     return store;
   }
   async function save() {
-    if (store) await AsyncStorage.setItem(KEY, JSON.stringify(store));
+    if (store) await storage.set(JSON.stringify(store));
     listeners.forEach((l) => l());
   }
 
@@ -30,7 +37,7 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
     authMode: 'local' as const,
     async requestCode() { throw new Error('not available in local mode'); },
     async verifyCode() { throw new Error('not available in local mode'); },
-    async deleteAccount() { store = empty(); await AsyncStorage.removeItem(KEY); listeners.forEach((l) => l()); },
+    async deleteAccount() { store = empty(); await storage.remove(); listeners.forEach((l) => l()); },
     async exportMyData() { const s = await load(); return JSON.stringify({ exported_at: new Date().toISOString(), ...s }, null, 2); },
     async getSession() { return (await load()).session; },
     async signIn(displayName, timezone) {
@@ -40,7 +47,7 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
       await save();
       return s.session;
     },
-    async signOut() { store = empty(); await AsyncStorage.removeItem(KEY); listeners.forEach((l) => l()); },
+    async signOut() { store = empty(); await storage.remove(); listeners.forEach((l) => l()); },
 
     async listMedications(profileId) {
       return (await load()).medications.filter((m) => m.profileId === profileId && m.status !== 'archived').sort((a, b) => a.name.localeCompare(b.name, 'ar'));

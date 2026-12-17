@@ -2448,9 +2448,9 @@
     "semantic_hash": ""
   },
   "replica/app/app.json": {
-    "mtime": 1797507345.7095535,
-    "seen": 1797508967.89011,
-    "ast_hash": "caece5a484d645fdc31a1d3e93b36704",
+    "mtime": 1797514087.717013,
+    "seen": 1797514303.048356,
+    "ast_hash": "073bc237d9399b4a50c89299ebc700ba",
     "semantic_hash": ""
   },
   "replica/app/package.json": {
@@ -2538,9 +2538,9 @@
     "semantic_hash": ""
   },
   "replica/app/src/data/fakeData.ts": {
-    "mtime": 1797512618.9116983,
-    "seen": 1797513169.0671527,
-    "ast_hash": "d0f9397ce42302ff9e60cb6149d2ae58",
+    "mtime": 1797514107.2921522,
+    "seen": 1797514303.0493395,
+    "ast_hash": "4afabda6e5a1974b9592aa4501936349",
     "semantic_hash": ""
   },
   "replica/app/src/data/uuid.ts": {
@@ -12741,6 +12741,12 @@
     "mtime": 1797513105.2628925,
     "seen": 1797513169.1133206,
     "ast_hash": "d3c15add0e9dd55cd233e7214931d40c",
+    "semantic_hash": ""
+  },
+  "replica/app/scripts/build_preview.py": {
+    "mtime": 1797514129.5496435,
+    "seen": 1797514303.0486126,
+    "ast_hash": "73dc5e80c4ae5f2bd203d335323c3d5f",
     "semantic_hash": ""
   },
   "remotion-composer/package-lock.json": {
