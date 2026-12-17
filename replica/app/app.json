@@ -46,6 +46,7 @@
         }
       ]
     ],
-    "scheme": "mowazaba"
+    "scheme": "mowazaba",
+    "backgroundColor": "#FBF8F4"
   }
 }

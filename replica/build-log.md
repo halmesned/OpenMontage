@@ -48,4 +48,5 @@ Known issues:
 - Add medicine: form and colour picker with live preview; tap time picker (hour, 5-minute steps, ص/م) instead of typing.
 - Report: real ring and day-by-day bars. Account: initials avatar and icon rows. App icon, Android adaptive icons and favicon redrawn from the mark.
 - Splash: `expo-splash-screen` (logo on ivory #FBF8F4, held until the Arabic font loads, then fades). Checked with a throwaway `expo prebuild`: Android and iOS splash resources generated.
+- `expo-system-ui`: the light-only setting now also applies on Android; root background ivory #FBF8F4.
 - Final logo by a human brand designer is recommended.
