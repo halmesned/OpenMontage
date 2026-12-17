@@ -44,8 +44,9 @@ export function createSupabaseData(url: string, anonKey: string): DataLayer {
     authMode: 'email-otp',
     getSession: loadSession,
     async signIn() { throw new Error('use requestCode / verifyCode'); },
-    async requestCode(email, displayName, timezone) {
-      const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { display_name: displayName, timezone, locale: 'ar' } } });
+    async requestCode(email, displayName, timezone, consentVersion) {
+      // consent_version + consented_at land in auth.users.raw_user_meta_data: the record of consent at sign-up
+      const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { display_name: displayName, timezone, locale: 'ar', consent_version: consentVersion ?? null, consented_at: new Date().toISOString() } } });
       if (error) throw error;
     },
     async verifyCode(email, code) {
@@ -60,6 +61,9 @@ export function createSupabaseData(url: string, anonKey: string): DataLayer {
       if (channel) { await sb.removeChannel(channel); channel = null; }
       await sb.auth.signOut();
       emit();
+    },
+    async exportMyData() {
+      return JSON.stringify(await must(sb.rpc('export_my_data')), null, 2);
     },
     async deleteAccount() {
       await must(sb.rpc('delete_my_account'));

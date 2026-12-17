@@ -1,8 +1,12 @@
 import { num } from './format';
 
+/** «٣ أيام» for 3..10, «١٥ يومًا» for 11 and up (Arabic number agreement). */
+export const days = (n: number) => (n >= 3 && n <= 10 ? `${num(n)} أيام` : `${num(n)} يومًا`);
+
 // All copy is written for this app. Nothing is taken from the original's wording.
 export const t = {
   appName: 'مواظبة',
+  back: 'رجوع',
   tabs: { home: 'اليوم', meds: 'أدويتي', report: 'التقارير', account: 'حسابي' },
   signIn: {
     title: 'أهلًا بك',
@@ -22,6 +26,10 @@ export const t = {
     verify: 'دخول',
     changeEmail: 'تغيير البريد',
     sendError: 'تعذّر إرسال الرمز. حاول بعد قليل.',
+    consent: 'أوافق على شروط الاستخدام وسياسة الخصوصية، وعلى معالجة بياناتي الصحية التي أُدخلها (أدويتي وجرعاتي) لتقديم الخدمة.',
+    consentError: 'يلزم موافقتك للمتابعة',
+    readTerms: 'شروط الاستخدام',
+    readPrivacy: 'سياسة الخصوصية',
   },
   home: {
     today: 'اليوم',
@@ -89,7 +97,7 @@ export const t = {
   },
   report: {
     title: 'تقرير الالتزام',
-    period: (d: number) => `آخر ${num(d)} يومًا`,
+    period: (d: number) => `آخر ${days(d)}`,
     allMeds: 'كل الأدوية',
     adherence: 'نسبة الالتزام',
     counts: (taken: number, missed: number, skipped: number) => `${num(taken)} أُخذت · ${num(missed)} فائتة · ${num(skipped)} تخطّيتها`,
@@ -97,12 +105,12 @@ export const t = {
     missedGroup: (n: number) => `فائتة (${num(n)})`,
     takenGroup: (n: number) => `أُخذت (${num(n)})`,
   },
-  more: { title: 'حسابي', caregiver: 'المرافقون', measurements: 'القياسات', family: 'أفراد العائلة', settings: 'الإعدادات والتنبيهات', signOut: 'تسجيل الخروج', soon: 'قريبًا', deleteAccount: 'حذف الحساب وكل البيانات', deleteConfirm: 'سيُحذف حسابك وأدويتك وسجلّ جرعاتك نهائيًا. لا يمكن التراجع. اضغط مرة أخرى للتأكيد.', deleteNow: 'نعم، احذف نهائيًا' },
+  more: { title: 'حسابي', caregiver: 'المرافقون', measurements: 'القياسات', family: 'أفراد العائلة', settings: 'الإعدادات والتنبيهات', signOut: 'تسجيل الخروج', soon: 'قريبًا', deleteAccount: 'حذف الحساب وكل البيانات', deleteConfirm: 'سيُحذف حسابك وأدويتك وسجلّ جرعاتك نهائيًا. لا يمكن التراجع. اضغط مرة أخرى للتأكيد.', deleteNow: 'نعم، احذف نهائيًا', export: 'تنزيل نسخة من بياناتي', exported: 'جُهّز ملف بياناتك', privacy: 'سياسة الخصوصية', terms: 'شروط الاستخدام' },
   medDetail: {
     lastTaken: 'آخر جرعة', nextDose: 'الجرعة القادمة', schedule: 'المواعيد', instructions: 'التعليمات', stock: 'المخزون', refill: 'إعادة تعبئة', extraDose: 'سجّل جرعة الآن', edit: 'تعديل', mg: 'ملغ',
     none: '—', asNeeded: 'عند الحاجة، بلا تذكير',
     weekdays: (days: string, times: string) => `${days}: ${times}`,
-    everyN: (n: number, times: string) => `كل ${num(n)} أيام: ${times}`,
+    everyN: (n: number, times: string) => `كل ${days(n)}: ${times}`,
     lowStock: 'المخزون منخفض',
     refillTitle: 'كم حبة أضفت؟', refillSave: 'إضافة للمخزون', refillDone: (n: string) => `المخزون الآن ${n}`,
     extraDone: 'سُجّلت الجرعة',

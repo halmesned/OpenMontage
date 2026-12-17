@@ -41,7 +41,7 @@ test('F05-H1 report: period and medication filters', async ({ page }) => {
   await page.getByRole('button', { name: /دواء ص، الآن/ }).click();
   await page.getByRole('button', { name: 'تخطٍّ' }).click();
   await page.getByRole('tab', { name: 'التقارير' }).click();
-  await expect(page.getByText('آخر ٧ يومًا').first()).toBeVisible();
+  await expect(page.getByText('آخر ٧ أيام').first()).toBeVisible();
   await expect(page.getByText('٥٠٪')).toBeVisible(); // 1 taken, 1 skipped
   await page.getByRole('radio', { name: 'دواء س' }).click();
   await expect(page.getByText('١٠٠٪')).toBeVisible();
@@ -74,6 +74,11 @@ test('tabs are اليوم / أدويتي / التقارير / حسابي (not th
   await signIn(page);
   const names = await page.getByRole('tab').allTextContents();
   expect(names.map((n) => n.trim())).toEqual(['اليوم', 'أدويتي', 'التقارير', 'حسابي']);
+  // right-to-left: the first tab sits on the right (bug B07)
+  expect(await page.evaluate(() => [document.documentElement.dir, document.documentElement.lang])).toEqual(['rtl', 'ar']);
+  const first = await page.getByRole('tab', { name: 'اليوم' }).boundingBox();
+  const last = await page.getByRole('tab', { name: 'حسابي' }).boundingBox();
+  expect(first!.x).toBeGreaterThan(last!.x);
   await axe(page);
   g.check();
 });

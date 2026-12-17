@@ -41,6 +41,7 @@ Supabase (Postgres + Auth + Realtime + Edge Functions + pg_cron), **self-hosted 
 - Jobs (pg_cron, `20261217000003_cron.sql`): `materialise_doses` hourly, `detect_missed` every 5 min, `refill_low` hourly, `expire_invites` daily. All idempotent (tested).
 - Time zones: `zoned_to_utc()` in SQL uses the same gap and overlap rules as the app (`src/domain/time.ts`); both are tested on the same cases.
 - Audit: every write to medications, doses and memberships goes to `audit_log`.
+- Migration 6 (`20261217000006_retention.sql`): `purge_old()` daily. It deletes sent alerts after 90 days, closed invites after 30 days and audit rows after 365 days, matching section «مدة الاحتفاظ» of `legal/privacy-policy.md`. Consent: `requestCode` stores `consent_version` and `consented_at` in the new user's metadata.
 - Migration 5 (`20261217000005_edit_meds.sql`): editing a schedule or pausing a medication drops its future untouched `pending` rows, so `detect_missed` never alerts about a dose that is no longer planned (bug B05). `list_members()` lets the owner see caregiver names without opening `app_users` to reads.
 
 ## Payments
@@ -83,5 +84,5 @@ RevenueCat → `subscriptions` (architecture.md: App Store / Google Play in-app 
 
 - Not run against a real Supabase: no Docker here and no account. The SQL was tested on plain Postgres 16 with a stand-in for `auth.users` / `auth.uid()`; the Edge Functions were type-checked with Deno and their logic unit-tested, not deployed.
 - Push token registration in the app (`register_device` exists in SQL; the app needs an EAS project id to get a token).
-- Sign in with Apple / Google, paywall, HealthKit, export button, sign out everywhere.
+- Sign in with Apple / Google, paywall, HealthKit, sign out everywhere. (Export button: done, «تنزيل نسخة من بياناتي».)
 - Direct APNs / FCM sender to replace the Expo push service.

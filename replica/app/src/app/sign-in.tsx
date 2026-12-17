@@ -1,6 +1,8 @@
 // S20 Sign in. Local mode (no server configured): name only. Server mode: email + 6-digit code (Supabase Auth OTP).
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Check } from 'lucide-react-native';
+import { LEGAL_VERSION } from '../legal/content';
 import { Redirect, router } from 'expo-router';
 import { useData } from '../data/DataContext';
 import { Screen, Card } from '../ui/Screen';
@@ -21,16 +23,18 @@ export default function SignIn() {
   const [step, setStep] = useState<'details' | 'code'>('details');
   const [error, setError] = useState<{ field: string; msg: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   if (session) return <Redirect href="/" />;
   const otp = data.authMode === 'email-otp';
 
   async function submitDetails() {
     if (!otp && !name.trim()) return setError({ field: 'name', msg: t.signIn.nameError });
     if (otp && !EMAIL.test(email.trim())) return setError({ field: 'email', msg: t.signIn.emailError });
+    if (!agreed) return setError({ field: 'consent', msg: t.signIn.consentError });
     setBusy(true);
     try {
       if (!otp) { await data.signIn(name.trim(), deviceTimeZone()); router.replace('/'); return; }
-      await data.requestCode(email.trim().toLowerCase(), name.trim(), deviceTimeZone());
+      await data.requestCode(email.trim().toLowerCase(), name.trim(), deviceTimeZone(), LEGAL_VERSION);
       setStep('code');
     } catch {
       setError({ field: 'email', msg: t.signIn.sendError });
@@ -61,6 +65,18 @@ export default function SignIn() {
               onChangeText={(v) => { setName(v); setError(null); }} onSubmitEditing={submitDetails} autoComplete="name" returnKeyType={otp ? 'next' : 'done'} />
             {otp ? <TextField label={t.signIn.emailLabel} hint={t.signIn.emailHint} error={err('email')} value={email} inputMode="email" autoCapitalize="none"
               autoComplete="email" onChangeText={(v) => { setEmail(v); setError(null); }} onSubmitEditing={submitDetails} style={{ textAlign: 'left', writingDirection: 'ltr' }} /> : null}
+            <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: agreed }} aria-checked={agreed} accessibilityLabel={t.signIn.consent}
+              onPress={() => { setAgreed(!agreed); setError(null); }} style={{ flexDirection: 'row', gap: tokens.space[3], alignItems: 'flex-start', minHeight: 44 }}>
+              <View style={{ width: 24, height: 24, marginTop: 2, borderRadius: 6, borderWidth: 2, borderColor: err('consent') ? tokens.color.danger : tokens.color.accent, backgroundColor: agreed ? tokens.color.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                {agreed ? <Check size={16} color={tokens.color['on-accent']} /> : null}
+              </View>
+              <Text variant="sm" style={{ flex: 1 }}>{t.signIn.consent}</Text>
+            </Pressable>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space[2] }}>
+              <Button label={t.signIn.readTerms} variant="ghost" onPress={() => router.push('/legal/terms')} />
+              <Button label={t.signIn.readPrivacy} variant="ghost" onPress={() => router.push('/legal/privacy')} />
+            </View>
+            {err('consent') ? <Text variant="sm" color="danger" accessibilityLiveRegion="assertive">{err('consent')}</Text> : null}
             <Button label={otp ? t.signIn.sendCode : t.signIn.submit} full loading={busy} onPress={submitDetails} />
             {!otp ? <Text variant="xs" color="text-muted">{t.signIn.note}</Text> : null}
           </>

@@ -133,6 +133,13 @@ update medications set stock_qty = 5;
 insert into refill_events (medication_id, profile_id, qty_added) select id, profile_id, 30 from medications;
 select pg_temp.check((select stock_qty from medications) = 35, 'a refill adds to the stock (refill_stock trigger)');
 
+-- retention (privacy policy section 7)
+insert into audit_log (profile_id, action, entity, at) select id, 'test', 'test', now() - interval '400 days' from profiles limit 1;
+update outbound_alerts set status = 'sent', sent_at = now() - interval '100 days' where id = (select id from outbound_alerts limit 1);
+select pg_temp.check(purge_old() >= 2, 'purge_old removes old alerts and audit rows');
+select pg_temp.check((select count(*) from audit_log where at < now() - interval '365 days') = 0, 'no audit row older than a year');
+select pg_temp.check((select count(*) from outbound_alerts where status <> 'queued' and sent_at < now() - interval '90 days') = 0, 'no sent alert older than 90 days');
+
 -- devices
 set role authenticated;
 select pg_temp.as_user('bbbbbbbb-0000-0000-0000-000000000002');

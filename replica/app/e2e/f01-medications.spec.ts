@@ -73,6 +73,11 @@ test.describe('F01 medications', () => {
     await addMed(page, { name: 'أملوديبين', times: ['23:57'] });
     await page.getByRole('tab', { name: 'أدويتي' }).click();
     await page.getByRole('button', { name: /^أملوديبين/ }).click();
+    // back arrow points right in Arabic and goes back (bug B08)
+    const back = page.getByRole('button', { name: 'رجوع' }).filter({ visible: true });
+    await expect(back).toBeVisible();
+    const box = await back.boundingBox();
+    expect(box!.x).toBeGreaterThan(390 / 2); // on the right edge
     await page.getByRole('button', { name: 'تعديل' }).click();
     await expect(page.getByLabel('اسم الدواء')).toHaveValue('أملوديبين');
     await page.getByRole('radio', { name: 'كل عدة أيام' }).click();

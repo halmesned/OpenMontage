@@ -79,9 +79,20 @@ Status: ✅ automated and passing · 🧪 unit/SQL test · ✋ manual (needs a d
 | A-H3 | delete account on the server removes every row | 🧪 SQL |
 | A-E1 | email code wrong / expired → message | ✅ (earlier flow3, dummy server) |
 
+## Legal and privacy
+
+| id | case | status |
+| --- | --- | --- |
+| L-N1 | sign-up blocked until the consent box is ticked (axe) | ✅ |
+| L-H1 | privacy and terms open from sign-in without an account; reviewer note not shown (axe) | ✅ |
+| L-H2 | terms state "not medical advice" and the emergency number ٩٩٧ | ✅ |
+| L-H3 | «تنزيل نسخة من بياناتي» downloads JSON with my medications | ✅ |
+| L-E1 | retention: alerts > 90 days, audit > 365 days purged | 🧪 SQL |
+| L-E2 | consent version stored with the account (Supabase metadata) | ✋ needs Supabase project |
+
 ## Last run (2026-12-17)
 
-- e2e: 18 passed, 0 failed (`npm run e2e`)
-- unit: 38 passed (`npm test`)
+- e2e: 23 passed, 0 failed (`npm run e2e`)
+- unit: 39 passed (`npm test`)
 - SQL: all backend checks passed + seed (`bash supabase/tests/run.sh`)
 - type check: clean; Deno check of both edge functions: clean

@@ -19,6 +19,7 @@ export function riyadh(offsetMin: number) {
 export async function signIn(page: Page, name = 'سارة') {
   await page.goto('/');
   await page.getByLabel('اسمك').fill(name);
+  await page.getByRole('checkbox', { name: /أوافق على شروط الاستخدام/ }).click();
   await page.getByRole('button', { name: 'ابدأ' }).click();
   await expect(page.getByText('لا أدوية اليوم')).toBeVisible();
 }

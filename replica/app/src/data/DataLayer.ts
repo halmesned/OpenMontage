@@ -16,12 +16,15 @@ export interface DataLayer {
   /** local mode only */
   signIn(displayName: string, timezone: string): Promise<Session>;
   /** email-otp mode: sends a code; creates the account on first use */
-  requestCode(email: string, displayName: string, timezone: string): Promise<void>;
+  requestCode(email: string, displayName: string, timezone: string, consentVersion?: string): Promise<void>;
   /** email-otp mode: verifies the code and starts the session */
   verifyCode(email: string, code: string): Promise<Session>;
   signOut(): Promise<void>;
   /** Deletes the account and all its data (App Store guideline 5.1.1(v), PDPL). */
   deleteAccount(): Promise<void>;
+  /** Everything the account holds, as JSON text (PDPL right of access and copy). */
+  exportMyData(): Promise<string>;
+  /** requestCode carries the accepted policy version so the server keeps a record of consent. */
 
   listMedications(profileId: string): Promise<Medication[]>;
   getMedication(id: string): Promise<Medication | null>;

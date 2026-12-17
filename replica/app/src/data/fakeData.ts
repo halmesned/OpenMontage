@@ -31,6 +31,7 @@ export function createFakeData(seed?: (s: Store) => void): DataLayer {
     async requestCode() { throw new Error('not available in local mode'); },
     async verifyCode() { throw new Error('not available in local mode'); },
     async deleteAccount() { store = empty(); await AsyncStorage.removeItem(KEY); listeners.forEach((l) => l()); },
+    async exportMyData() { const s = await load(); return JSON.stringify({ exported_at: new Date().toISOString(), ...s }, null, 2); },
     async getSession() { return (await load()).session; },
     async signIn(displayName, timezone) {
       const s = await load();

@@ -37,3 +37,22 @@ All found and fixed on 2026-12-17 in this pass; each has a test that failed befo
 - Native reminders (iOS 64-pending limit, Android channel, action buttons) were not run on a device.
 - Supabase paths (email code, Realtime, RLS through PostgREST) were tested in SQL and with a dummy server, not against a real project.
 - Hidden tab screens stay in the web DOM; screen readers skip them (`display: none`), but check on a real browser with VoiceOver.
+
+## Second pass (2026-12-17, with the privacy and terms work)
+
+### B06 · S3 · long text pages could not be scrolled by keyboard
+- Steps: open سياسة الخصوصية on the web with the keyboard only; run axe.
+- Actual: `scrollable-region-focusable`. The page has no focusable element, so Tab cannot reach the scroll area.
+- Fix: `focusable` on the Screen scroll view. Test: L-H1 axe scans.
+
+### B07 · S2 · the web app rendered left to right
+- Steps: open the app on the web; look at the tab bar and the rows.
+- Expected: Arabic, right to left (اليوم on the right). Actual: `<html lang="en">` with no `dir`. The tabs and rows ran left to right. `+html.tsx` only applies to static output, and the dev server and SPA builds serve Expo's own page.
+- Fix: set `lang="ar"` and `dir="rtl"` at startup on the web (`_layout.tsx`). Test: the tabs case checks `dir`, `lang`, and that اليوم is right of حسابي. It fails without the fix.
+- Native builds were not affected (`I18nManager.forceRTL`).
+
+### B08 · S4 · back arrow pointed left on the web
+- Fix: our own back button with a right arrow on the web. Test: F01-H2 checks it is on the right.
+
+### B09 · S4 · «آخر ٧ يومًا»
+- Fix: `days(n)` gives «٣–١٠ أيام» and «١١+ يومًا». Unit test added.
