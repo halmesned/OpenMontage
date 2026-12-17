@@ -35,7 +35,7 @@ test('L-H2 the terms say it is not medical advice and give the emergency numbers
 test('L-H3 download a copy of my data (PDPL access right)', async ({ page }) => {
   const g = guard(page);
   await signIn(page);
-  await addMed(page, { name: 'دواء للتصدير', times: ['23:59'] });
+  await addMed(page, { name: 'دواء للتصدير', times: ['23:55'] });
   await page.getByRole('tab', { name: 'حسابي' }).click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'تنزيل نسخة من بياناتي' }).click()]);
   const json = JSON.parse(readFileSync(await dl.path(), 'utf-8'));

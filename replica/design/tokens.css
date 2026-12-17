@@ -1,15 +1,15 @@
 /* generated from tokens.json by build_tokens.py - do not edit */
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f6f4f4;
+  --color-bg: #fbf8f4;
+  --color-surface: #f6f0e9;
   --color-surface-raised: #ffffff;
-  --color-border: #e7e2e3;
-  --color-border-input: #8a8183;
-  --color-text: #1c1416;
-  --color-text-muted: #655b5e;
+  --color-border: #e9dfd3;
+  --color-border-input: #8c7f78;
+  --color-text: #221619;
+  --color-text-muted: #6b5d5a;
   --color-accent: #7b1e34;
-  --color-accent-hover: #631729;
-  --color-accent-soft: #f6e9ec;
+  --color-accent-hover: #64172a;
+  --color-accent-soft: #f5e6e9;
   --color-on-accent: #ffffff;
   --color-focus: #7b1e34;
   --color-danger: #c4261d;
@@ -18,7 +18,13 @@
   --color-success-soft: #e8f5ee;
   --color-warning: #8a5a00;
   --color-warning-soft: #fdf3e1;
-  --color-overlay: #1c1416;
+  --color-overlay: #221619;
+  --color-sand: #efe4d6;
+  --color-accent-deep: #4e1020;
+  --color-on-accent-muted: #f0d6dc;
+  --color-saffron: #d99a2b;
+  --color-saffron-soft: #fbeed6;
+  --color-on-saffron: #2b1a05;
   --pill-white: #f4f1ec;
   --pill-yellow: #e9c46a;
   --pill-orange: #e9883a;
@@ -58,9 +64,10 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
   --shadow-card: 0 1px 2px rgba(28,20,22,.06), 0 1px 3px rgba(28,20,22,.10);
   --shadow-pop: 0 12px 32px rgba(28,20,22,.18);

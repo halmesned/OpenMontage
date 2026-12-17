@@ -90,7 +90,13 @@ Status: ✅ automated and passing · 🧪 unit/SQL test · ✋ manual (needs a d
 | L-E1 | retention: alerts > 90 days, audit > 365 days purged | 🧪 SQL |
 | L-E2 | consent version stored with the account (Supabase metadata) | ✋ needs Supabase project |
 
-## Last run (2026-12-17)
+## Last run (2026-12-17, after the redesign)
+
+- e2e 23/23 (Playwright, axe on each flow); the time picker replaces typed times (helpers `setTime`, `riyadh` rounds to 5 minutes).
+- unit 58/58 (vitest), including `dayParts` and the 12-hour clock.
+- tsc clean; brand sweep clean; 28 contrast pairs, 0 failing AA.
+
+## Earlier run (2026-12-17)
 
 - e2e: 23 passed, 0 failed (`npm run e2e`)
 - unit: 39 passed (`npm test`)

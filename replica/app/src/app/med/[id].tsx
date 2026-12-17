@@ -5,7 +5,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useData, useQuery } from '../../data/DataContext';
 import { Screen, Card } from '../../ui/Screen';
 import { Text } from '../../ui/Text';
-import { PillIcon } from '../../ui/PillIcon';
+import { PillArt } from '../../ui/PillArt';
 import { Button } from '../../ui/Button';
 import { TextField } from '../../ui/TextField';
 import { SkeletonRows } from '../../ui/Skeleton';
@@ -68,7 +68,7 @@ export default function MedDetail() {
     <Screen>
       <Stack.Screen options={{ title: m.name }} />
       <Card style={{ alignItems: 'center' }}>
-        <PillIcon color={m.color} size={64} />
+        <PillArt color={m.color} form={m.form} size={72} />
         <Text variant="lg" style={{ textAlign: 'center' }}>{m.name}{m.strength ? ` ${num(m.strength)} ${t.medDetail.mg}` : ''}</Text>
         <Text variant="sm" color="text-muted">{t.medDetail.nextDose}: {next ? `${timeOf(next.scheduledAt, tz)} · ${dayTitle(next.scheduledAt, tz)}` : t.medDetail.none}</Text>
         <Text variant="sm" color="text-muted">{t.medDetail.lastTaken}: {last ? `${timeOf(Date.parse(last.actualAt!), tz)} · ${dayTitle(Date.parse(last.actualAt!), tz)}` : t.medDetail.none}</Text>

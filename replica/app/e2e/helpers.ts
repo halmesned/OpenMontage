@@ -10,10 +10,25 @@ export function guard(page: Page) {
   return { check: () => expect(errors, errors.join('\n')).toEqual([]) };
 }
 
-/** Wall-clock HH:MM in Riyadh, offsetMin from now. */
+/** Wall-clock HH:MM in Riyadh, offsetMin from now, rounded down to the time picker's 5-minute step. */
 export function riyadh(offsetMin: number) {
-  const d = new Date(Date.now() + 3 * 3600e3 + offsetMin * 60e3);
+  const step = 5 * 60e3;
+  const d = new Date(Math.floor((Date.now() + 3 * 3600e3 + offsetMin * 60e3) / step) * step);
   return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+}
+
+const AR = (n: number) => String(n).replace(/\d/g, (x) => '٠١٢٣٤٥٦٧٨٩'[Number(x)]);
+
+/** Sets dose time n (1-based) to "HH:MM" (minutes in 5-minute steps) through the time picker. */
+export async function setTime(page: Page, n: number, hhmm: string) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const field = page.getByRole('button', { name: new RegExp(`^الجرعة ${AR(n)}: `) });
+  // only one picker is open at a time; open this one unless adding it already did
+  if ((await page.getByRole('radio', { name: 'صباحًا', exact: true }).count()) === 0) await field.click();
+  await page.getByRole('radio', { name: h >= 12 ? 'مساءً' : 'صباحًا', exact: true }).click();
+  await page.getByRole('radio', { name: `الساعة ${AR(h % 12 || 12)}`, exact: true }).click();
+  await page.getByRole('radio', { name: `الدقيقة ${AR(m)}`, exact: true }).click();
+  await field.click(); // close it
 }
 
 export async function signIn(page: Page, name = 'سارة') {
@@ -33,7 +48,7 @@ export async function addMed(page: Page, o: { name: string; times?: string[]; ki
   const times = o.times ?? [];
   for (let i = 0; i < times.length; i++) {
     if (i > 0) await page.getByRole('button', { name: 'إضافة موعد' }).click();
-    await page.getByLabel(new RegExp(`^مواعيد الجرعات ${'١٢٣٤٥'[i]}$`)).fill(times[i]);
+    await setTime(page, i + 1, times[i]);
   }
   if (o.stock) await page.getByLabel('الكمية المتوفرة لديك (اختياري)').fill(o.stock);
   if (o.threshold) await page.getByLabel('نبّهني عندما يتبقى (اختياري)').fill(o.threshold);

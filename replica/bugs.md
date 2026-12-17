@@ -56,3 +56,16 @@ All found and fixed on 2026-12-17 in this pass; each has a test that failed befo
 
 ### B09 · S4 · «آخر ٧ يومًا»
 - Fix: `days(n)` gives «٣–١٠ أيام» and «١١+ يومًا». Unit test added.
+
+## Third pass (2026-12-17, visual redesign)
+
+### B10 · S4 · React warning on every screen with the logo or the empty-state drawing
+- Steps: open «تسجيل الدخول» on the web; read the console.
+- Actual: `React does not recognize the accessibilityElementsHidden / importantForAccessibility prop on a DOM element` (react-native-svg passes them to `<svg>`).
+- Fix: the drawing is hidden from screen readers by a wrapping `View aria-hidden`, not by props on `Svg` (`Brand.tsx`, `Organizer.tsx`). Test: every e2e test fails on a console error (`guard`).
+
+### B11 · S4 · progress ring filled from the wrong place
+- Actual: a mirrored transform started the arc at the bottom. Fix: plain `rotate(-90)`: starts at the top, runs clockwise. Checked in screenshots.
+
+### B12 · S3 · daily bars in the report had labels but no role
+- Actual: axe `aria-prohibited-attr` on 24 bars (30-day view). Fix: each bar is `role="img"` with «الخميس ١٧: ٨٠٪». Test: F05-H1 axe scan.

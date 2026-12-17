@@ -9,6 +9,7 @@ import { Screen, Card } from '../ui/Screen';
 import { Text } from '../ui/Text';
 import { TextField } from '../ui/TextField';
 import { Button } from '../ui/Button';
+import { BrandMark } from '../ui/Brand';
 import { tokens } from '../theme/tokens';
 import { t } from '../i18n/ar';
 import { deviceTimeZone, toWesternDigits } from '../i18n/format';
@@ -53,7 +54,7 @@ export default function SignIn() {
   return (
     <Screen style={{ justifyContent: 'center', flexGrow: 1 }}>
       <View style={{ alignItems: 'center', gap: tokens.space[2], marginBottom: tokens.space[4] }}>
-        <View style={{ width: 64, height: 64, borderRadius: tokens.radius.lg, backgroundColor: tokens.color.accent }} />
+        <BrandMark size={76} />
         <Text variant="display">{t.appName}</Text>
         <Text color="text-muted" style={{ textAlign: 'center' }}>{t.signIn.lead}</Text>
       </View>

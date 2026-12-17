@@ -8,7 +8,7 @@ import { useTimeline } from '../../hooks/useDay';
 import { uuid } from '../../data/uuid';
 import type { DoseStatus } from '../../domain/types';
 import { Text } from '../../ui/Text';
-import { PillIcon } from '../../ui/PillIcon';
+import { PillArt } from '../../ui/PillArt';
 import { StatusChip } from '../../ui/StatusChip';
 import { Button } from '../../ui/Button';
 import { tokens } from '../../theme/tokens';
@@ -45,7 +45,7 @@ export default function DoseCard() {
         <View style={{ width: 40, height: 4, borderRadius: 2, backgroundColor: tokens.color.border }} />
         {!row || !med ? <Text color="text-muted">{t.error.generic}</Text> : (
           <>
-            <PillIcon color={med.color} size={56} />
+            <PillArt color={med.color} form={med.form} size={64} />
             <Text variant="lg" style={{ textAlign: 'center' }}>{med.name}{med.strength ? ` ${num(med.strength)} ملغ` : ''}</Text>
             <Text color="text-muted">{t.dose.scheduledFor(timeOf(row.at, tz), t.dose.today)} · {t.dose.qty(row.occurrence?.qty ?? 1)}</Text>
             {med.instructions ? <Text variant="sm" color="text-muted">{med.instructions}</Text> : null}

@@ -36,7 +36,7 @@ test.describe('F02/F03 dose card', () => {
   test('F03-H1 skip, and reschedule by 30 minutes', async ({ page }) => {
     const g = guard(page);
     await signIn(page);
-    await addMed(page, { name: 'دواء أ', times: [riyadh(-2), riyadh(-1)] });
+    await addMed(page, { name: 'دواء أ', times: [riyadh(-6), riyadh(-1)] });
     await page.getByRole('button', { name: /دواء أ، الآن/ }).first().click();
     await page.getByRole('button', { name: 'تخطٍّ' }).click();
     await expect(page.getByRole('button', { name: /دواء أ، تخطّيتها/ })).toBeVisible();

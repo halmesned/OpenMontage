@@ -6,12 +6,13 @@ import { useTimeline } from '../../hooks/useDay';
 import { adherence } from '../../domain/schedule';
 import { Screen, Card } from '../../ui/Screen';
 import { Text } from '../../ui/Text';
-import { PillIcon } from '../../ui/PillIcon';
+import { PillArt } from '../../ui/PillArt';
+import { ProgressRing } from '../../ui/ProgressRing';
 import { SkeletonRows } from '../../ui/Skeleton';
 import { tokens } from '../../theme/tokens';
 import { t } from '../../i18n/ar';
 import { dayTitle, hijri, num, timeOf } from '../../i18n/format';
-import { localDate } from '../../domain/time';
+import { addDays, localDate } from '../../domain/time';
 
 export default function Report() {
   const [period, setPeriod] = useState<7 | 30>(7);
@@ -25,6 +26,15 @@ export default function Report() {
   for (const r of rows) { const d = localDate(r.at, tz); days.set(d, [...(days.get(d) ?? []), r]); }
   const ordered = [...days.entries()].sort((x, y) => (x[0] < y[0] ? 1 : -1));
   const pct = a.pct ?? 0;
+  // One bar per calendar day of the period, oldest first: in a right-to-left row the oldest sits on
+  // the right, so time reads the same way the text does.
+  const today = localDate(now, tz);
+  const bars = Array.from({ length: period }, (_, i) => {
+    const d = addDays(today, i - period + 1);
+    const p = adherence(days.get(d) ?? []).pct;
+    const wd = new Date(`${d}T12:00:00Z`).getUTCDay();
+    return { d, p, wd, label: t.addMed.weekdayLong[wd] + ' ' + num(Number(d.slice(8))) };
+  });
   return (
     <Screen>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space[2] }}>
@@ -37,14 +47,32 @@ export default function Report() {
         </View>
       ) : null}
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: tokens.space[4] }}>
-        <View accessibilityRole="progressbar" accessibilityLabel={t.report.adherence} accessibilityValue={{ min: 0, max: 100, now: pct }}
-          style={{ width: 88, height: 88, borderRadius: 44, borderWidth: 8, borderColor: a.pct == null ? tokens.color.border : tokens.color.accent, alignItems: 'center', justifyContent: 'center' }}>
-          <Text variant="lg">{a.pct == null ? '—' : `${num(pct)}٪`}</Text>
+        <View accessibilityRole="progressbar" accessibilityLabel={t.report.adherence} accessibilityValue={{ min: 0, max: 100, now: pct }}>
+          <ProgressRing pct={a.pct} size={92} stroke={10} label={a.pct == null ? '—' : `${num(pct)}٪`} />
         </View>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, gap: 2 }}>
           <Text variant="lg">{t.report.adherence}</Text>
           <Text variant="sm" color="text-muted">{t.report.period(period)}</Text>
           <Text variant="sm" color="text-muted">{a.pct == null ? t.report.none : t.report.counts(a.taken, a.missed, a.skipped)}</Text>
+        </View>
+      </Card>
+      <Card>
+        <Text weight="600">{t.report.byDay}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 132, gap: period === 7 ? tokens.space[3] : 3 }}>
+          {bars.map((b, i) => (
+            <View key={b.d} accessible accessibilityRole="image" accessibilityLabel={t.report.dayBar(b.label, b.p)} style={{ flex: 1, alignItems: 'center', gap: 6, height: '100%', justifyContent: 'flex-end' }}>
+              <View style={{ width: '100%', maxWidth: 28, flex: 1, justifyContent: 'flex-end', borderRadius: 8, backgroundColor: tokens.color.surface }}>
+                {b.p == null ? null : (
+                  <View style={{ height: `${Math.max(b.p, 4)}%`, borderRadius: 8, backgroundColor: b.p >= 80 ? tokens.color.accent : b.p >= 50 ? tokens.color.saffron : tokens.color.danger }} />
+                )}
+              </View>
+              {period === 7 || i % 5 === 4 ? (
+                <Text variant="xs" color={b.d === today ? 'accent' : 'text-muted'} weight={b.d === today ? '600' : undefined} numberOfLines={1}>
+                  {period === 7 ? t.addMed.weekdayShort[b.wd] : num(Number(b.d.slice(8)))}
+                </Text>
+              ) : <Text variant="xs"> </Text>}
+            </View>
+          ))}
         </View>
       </Card>
       {ordered.map(([d, rs]) => {
@@ -60,7 +88,7 @@ export default function Report() {
                   const m = value!.meds.get(r.medicationId);
                   return m ? (
                     <View key={r.key} style={{ flexDirection: 'row', alignItems: 'center', gap: tokens.space[2] }}>
-                      <PillIcon color={m.color} size={20} badge={g.badge} /><Text variant="sm">{m.name}، {timeOf(r.at, tz)}</Text>
+                      <PillArt color={m.color} form={m.form} size={24} badge={g.badge} /><Text variant="sm">{m.name}، {timeOf(r.at, tz)}</Text>
                     </View>
                   ) : null;
                 })}

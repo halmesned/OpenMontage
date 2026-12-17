@@ -8,7 +8,7 @@ import { Text } from '../../ui/Text';
 import { Button } from '../../ui/Button';
 import { EmptyState } from '../../ui/EmptyState';
 import { SkeletonRows } from '../../ui/Skeleton';
-import { PillIcon } from '../../ui/PillIcon';
+import { PillArt } from '../../ui/PillArt';
 import { tokens } from '../../theme/tokens';
 import { t } from '../../i18n/ar';
 import { num } from '../../i18n/format';
@@ -32,7 +32,7 @@ export default function Meds() {
             {value.map(({ m, s }, i) => (
               <Pressable key={m.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/med/[id]', params: { id: m.id } })}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: tokens.space[3], minHeight: 64, borderBottomWidth: i < value.length - 1 ? 1 : 0, borderBottomColor: tokens.color.border }}>
-                <PillIcon color={m.color} />
+                <PillArt color={m.color} form={m.form} size={40} />
                 <View style={{ flex: 1 }}>
                   <Text weight="600" numberOfLines={2}>{m.name}{m.strength ? ` ${num(m.strength)} ملغ` : ''}</Text>
                   <Text variant="xs" color="text-muted">

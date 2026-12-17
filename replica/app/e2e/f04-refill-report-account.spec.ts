@@ -5,7 +5,7 @@ import { addMed, axe, guard, riyadh, signIn } from './helpers';
 test('F04-H1 low stock warning, refill adds to stock', async ({ page }) => {
   const g = guard(page);
   await signIn(page);
-  await addMed(page, { name: 'ليفوثيروكسين', times: ['23:59'], stock: '3', threshold: '5' });
+  await addMed(page, { name: 'ليفوثيروكسين', times: ['23:55'], stock: '3', threshold: '5' });
   await page.getByRole('tab', { name: 'أدويتي' }).click();
   await page.getByRole('button', { name: /^ليفوثيروكسين/ }).click();
   await expect(page.getByText('المخزون منخفض')).toBeVisible();
@@ -21,7 +21,7 @@ test('F04-H1 low stock warning, refill adds to stock', async ({ page }) => {
 test('F04-E1 refill rejects zero', async ({ page }) => {
   const g = guard(page);
   await signIn(page);
-  await addMed(page, { name: 'ج', times: ['23:59'] });
+  await addMed(page, { name: 'ج', times: ['23:55'] });
   await page.getByRole('tab', { name: 'أدويتي' }).click();
   await page.getByRole('button', { name: /^ج يوميًا/ }).click();
   await page.getByRole('button', { name: 'إعادة تعبئة' }).click();
@@ -86,7 +86,7 @@ test('tabs are اليوم / أدويتي / التقارير / حسابي (not th
 test('account delete wipes local data', async ({ page }) => {
   const g = guard(page);
   await signIn(page);
-  await addMed(page, { name: 'د', times: ['23:59'] });
+  await addMed(page, { name: 'د', times: ['23:55'] });
   await page.getByRole('tab', { name: 'حسابي' }).click();
   await page.getByRole('button', { name: 'حذف الحساب وكل البيانات' }).click();
   await page.getByRole('button', { name: 'نعم، احذف نهائيًا' }).click();

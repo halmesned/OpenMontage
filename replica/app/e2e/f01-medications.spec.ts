@@ -1,30 +1,34 @@
 // F01 add a medication (all schedule kinds), edit and delete it.
 import { test, expect } from '@playwright/test';
-import { addMed, axe, guard, signIn } from './helpers';
+import { addMed, axe, guard, setTime, signIn } from './helpers';
 
 test.describe('F01 medications', () => {
   test('F01-H1 add a daily medication, it shows on Today and in أدويتي', async ({ page }) => {
     const g = guard(page);
     await signIn(page);
-    await addMed(page, { name: 'ميتفورمين', times: ['23:59'] });
+    await addMed(page, { name: 'ميتفورمين', times: ['23:55'] });
     await expect(page.getByRole('button', { name: /ميتفورمين/ })).toBeVisible();
     // saving returns to the existing tabs, it does not stack a second copy (bug B03)
     await expect(page.locator('[role="tablist"]')).toHaveCount(1); // hidden copies included
     await page.getByRole('tab', { name: 'أدويتي' }).click();
-    await expect(page.getByText('يوميًا ١١:٥٩ م')).toBeVisible();
+    await expect(page.getByText('يوميًا ١١:٥٥ م')).toBeVisible();
     await axe(page);
     g.check();
   });
 
-  test('F01-E1 empty name and bad time show errors, nothing saved', async ({ page }) => {
+  test('F01-E1 empty name shows an error; the time picker sets hour, minute and ص/م', async ({ page }) => {
     const g = guard(page);
     await signIn(page);
     await page.goto('/med/new');
-    await page.getByLabel('مواعيد الجرعات ١').fill('25:99');
     await page.getByRole('button', { name: 'حفظ الدواء' }).click();
     await expect(page.getByText('أدخل اسم الدواء')).toBeVisible();
-    await expect(page.getByText('اكتب الوقت بصيغة ٠٨:٠٠')).toBeVisible();
+    await setTime(page, 1, '19:35');
+    await expect(page.getByRole('button', { name: 'الجرعة ١: ٧:٣٥ م' })).toBeVisible();
+    await page.getByRole('button', { name: 'إضافة موعد' }).click();
+    await expect(page.getByRole('button', { name: 'الجرعة ٢: ٧:٣٥ ص' })).toBeVisible(); // suggested 12 hours later
     await axe(page);
+    await page.getByRole('button', { name: 'حذف الموعد' }).first().click();
+    await expect(page.getByRole('button', { name: /^الجرعة ٢/ })).toHaveCount(0);
     g.check();
   });
 
@@ -60,7 +64,7 @@ test.describe('F01 medications', () => {
     const g = guard(page);
     await signIn(page);
     const long = 'دواء '.repeat(30) + '💊 é';
-    await addMed(page, { name: long, times: ['23:58'] });
+    await addMed(page, { name: long, times: ['23:50'] });
     await page.getByRole('tab', { name: 'أدويتي' }).click();
     const box = await page.getByText(long).first().boundingBox();
     expect(box!.width).toBeLessThanOrEqual(390);
@@ -70,7 +74,7 @@ test.describe('F01 medications', () => {
   test('F01-H2 edit keeps the medication, changes its schedule; delete needs two taps', async ({ page }) => {
     const g = guard(page);
     await signIn(page);
-    await addMed(page, { name: 'أملوديبين', times: ['23:57'] });
+    await addMed(page, { name: 'أملوديبين', times: ['23:45'] });
     await page.getByRole('tab', { name: 'أدويتي' }).click();
     await page.getByRole('button', { name: /^أملوديبين/ }).click();
     // back arrow points right in Arabic and goes back (bug B08)

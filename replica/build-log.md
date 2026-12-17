@@ -40,3 +40,11 @@ Known issues:
 - S07/S08 one form: daily, specific weekdays, every N days, as needed; fixed time zone; refill threshold. S06: next dose, log a dose now, refill, edit, delete. S12 is a tab with 7/30-day and per-medication filters. S14 caregivers (needs the Supabase build).
 - Tests: e2e 18/18 (axe on 8 screens), unit 38/38, SQL all passed, tsc and Deno clean. Bugs B01–B05 in `bugs.md`, all fixed with a test.
 - Screens still «قريبًا»: measurements (S15/S16), family profiles (S18), settings (S19), PDF report (S13).
+
+## 2026-12-17 · Visual redesign (identity v2)
+- Warm palette: maroon `#7b1e34` with saffron `#d99a2b` and ivory backgrounds; shadows instead of borders; radii 10/14/22/28.
+- Our own drawings (react-native-svg): logo mark (capsule + tick), six medicine forms (pill, capsule, liquid, drops, injection, inhaler), 7-day organiser for empty states, progress ring.
+- Today: greeting with Gregorian and Hijri date, dark hero card with ring and next dose, doses grouped by part of day (الصباح / الظهر / المساء / الليل), «حان موعدها» highlight, floating add button.
+- Add medicine: form and colour picker with live preview; tap time picker (hour, 5-minute steps, ص/م) instead of typing.
+- Report: real ring and day-by-day bars. Account: initials avatar and icon rows. App icon, Android adaptive icons and favicon redrawn from the mark.
+- Not done: splash screen config (needs `expo-splash-screen`); final logo by a human brand designer is recommended.

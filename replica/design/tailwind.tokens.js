@@ -22,6 +22,12 @@ module.exports = {
     "warning": "var(--color-warning)",
     "warning-soft": "var(--color-warning-soft)",
     "overlay": "var(--color-overlay)",
+    "sand": "var(--color-sand)",
+    "accent-deep": "var(--color-accent-deep)",
+    "on-accent-muted": "var(--color-on-accent-muted)",
+    "saffron": "var(--color-saffron)",
+    "saffron-soft": "var(--color-saffron-soft)",
+    "on-saffron": "var(--color-on-saffron)",
     "pill": {
       "white": "var(--pill-white)",
       "yellow": "var(--pill-yellow)",
@@ -99,9 +105,10 @@ module.exports = {
     "8": "64px"
   },
   "borderRadius": {
-    "sm": "8px",
-    "md": "12px",
-    "lg": "20px",
+    "sm": "10px",
+    "md": "14px",
+    "lg": "22px",
+    "xl": "28px",
     "pill": "999px"
   },
   "boxShadow": {

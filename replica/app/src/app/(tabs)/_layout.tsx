@@ -24,7 +24,7 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: tokens.color.surface },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t.tabs.home, tabBarIcon: ({ color, size }) => <CalendarCheck color={color} size={size} /> }} />
+      <Tabs.Screen name="index" options={{ headerShown: false, title: t.tabs.home, tabBarIcon: ({ color, size }) => <CalendarCheck color={color} size={size} /> }} />
       <Tabs.Screen name="meds" options={{ title: t.tabs.meds, tabBarIcon: ({ color, size }) => <Pill color={color} size={size} /> }} />
       <Tabs.Screen name="report" options={{ title: t.tabs.report, tabBarIcon: ({ color, size }) => <ChartColumn color={color} size={size} /> }} />
       <Tabs.Screen name="more" options={{ title: t.tabs.account, tabBarIcon: ({ color, size }) => <UserRound color={color} size={size} /> }} />

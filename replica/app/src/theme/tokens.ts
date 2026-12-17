@@ -1,16 +1,16 @@
 // generated from replica/design/tokens.json by build_tokens.py - do not edit
 export const tokens = {
   "color": {
-    "bg": "#ffffff",
-    "surface": "#f6f4f4",
+    "bg": "#fbf8f4",
+    "surface": "#f6f0e9",
     "surface-raised": "#ffffff",
-    "border": "#e7e2e3",
-    "border-input": "#8a8183",
-    "text": "#1c1416",
-    "text-muted": "#655b5e",
+    "border": "#e9dfd3",
+    "border-input": "#8c7f78",
+    "text": "#221619",
+    "text-muted": "#6b5d5a",
     "accent": "#7b1e34",
-    "accent-hover": "#631729",
-    "accent-soft": "#f6e9ec",
+    "accent-hover": "#64172a",
+    "accent-soft": "#f5e6e9",
     "on-accent": "#ffffff",
     "focus": "#7b1e34",
     "danger": "#c4261d",
@@ -19,7 +19,13 @@ export const tokens = {
     "success-soft": "#e8f5ee",
     "warning": "#8a5a00",
     "warning-soft": "#fdf3e1",
-    "overlay": "#1c1416"
+    "overlay": "#221619",
+    "sand": "#efe4d6",
+    "accent-deep": "#4e1020",
+    "on-accent-muted": "#f0d6dc",
+    "saffron": "#d99a2b",
+    "saffron-soft": "#fbeed6",
+    "on-saffron": "#2b1a05"
   },
   "pill": {
     "white": "#f4f1ec",
@@ -77,9 +83,10 @@ export const tokens = {
     64
   ],
   "radius": {
-    "sm": 8,
-    "md": 12,
-    "lg": 20,
+    "sm": 10,
+    "md": 14,
+    "lg": 22,
+    "xl": 28,
     "pill": 999
   },
   "layout": {
